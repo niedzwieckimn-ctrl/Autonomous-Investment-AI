@@ -37,22 +37,22 @@ def describe(snapshot):
     return data
 
 
-def history(ledger, cutoff):
+def history(ledger, cutoff, arm_name="B"):
     for available, kind, payload, checkpoint in ledger.records():
         if available >= cutoff:
             break
         if kind != "checkpoint":
             continue
         for case in payload.get("matured", []):
-            if "B" not in case["arms"]:
+            if arm_name not in case["arms"]:
                 continue
-            decision = case["decisions"]["B"]
+            decision = case["decisions"][arm_name]
             manual = case.get("manual", {})
             decision_sha256 = sha256(canonical(decision).encode()).hexdigest()
             if manual.get("decision_sha256", decision_sha256) != decision_sha256:
                 raise ValueError("previous decision hash mismatch")
             alternatives = {}
-            arm = case["arms"]["B"]
+            arm = case["arms"][arm_name]
             for key, item in arm["alternatives"].items():
                 fills = item["book"]["fills"]
                 alternatives[key] = dict(status=item["status"], reason=item.get("reason"),
@@ -73,7 +73,7 @@ def history(ledger, cutoff):
                     predicted=max(("up","down","flat"), key=f.get),
                     covered=f["lower"] <= actual <= f["upper"])
             yield dict(id=decision_sha256, checkpoint_sha256=checkpoint, available=available,
-                       observed=case["observed"], features=describe(case["snapshot"]),
+                       observed=case["observed"], arm=arm_name, features=describe(case["snapshot"]),
                        quote_times={s:{k:m["quote"][k] for k in ("event","received")}
                                     for s,m in case["snapshot"]["markets"].items()},
                        recent_flow=case["snapshot"].get("recent_stream_flow"),

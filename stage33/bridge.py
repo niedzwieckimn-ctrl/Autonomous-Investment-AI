@@ -13,7 +13,7 @@ from replay import advance, freeze, inputs, mature, restore
 MAX_AGE = 240_000
 
 
-def export(ledger, arm, feed=None, *, learning=False, seed=None):
+def export(ledger, arm, feed=None, *, learning=False, seed=None, legacy=None):
     state = restore(ledger)
     if feed is None and (state["cases"] or any(book["positions"] for book in state["books"].values())):
         raise ValueError("finish collecting the active pilot before exporting a new observation")
@@ -43,9 +43,15 @@ def export(ledger, arm, feed=None, *, learning=False, seed=None):
         from economic_memory import SCALES, history
         memory = []
         if arm == "B":
-            for source in (seed, ledger):
-                if source is not None:
-                    memory.extend(history(source, snapshot["available"]))
+            if legacy is not None:
+                memory.extend(history(legacy, snapshot["available"], "A"))
+            if seed is not None:
+                memory.extend(history(seed, snapshot["available"]))
+            recent = list(history(ledger, snapshot["available"]))
+            if recent and any(v is None for v in recent[-1]["forecasts"].values()):
+                raise ValueError("previous episode has missing forecast labels")
+            memory.extend(recent)
+            memory = list({case["id"]: case for case in memory}.values())
         instructions += (" Use at least two competing hypotheses. When memory is available, choose query features "
                          "with economic_memory.py; discuss sample size, dispersion, differences, economic results, "
                          "and whether they changed the assessment. Record cited evidence in memory_review.")
@@ -129,6 +135,7 @@ def main():
     parser.add_argument("--feed")
     parser.add_argument("--learning", action="store_true")
     parser.add_argument("--seed-db")
+    parser.add_argument("--legacy-a-db")
     parser.add_argument("--file")
     parser.add_argument("--arm", choices=["A","B"], default="A")
     parser.add_argument("--question", default="Compare the closed one-minute bars.")
@@ -142,9 +149,10 @@ def main():
             from continuous import database
             with closing(database(args.feed)) as feed:
                 seed = Ledger(args.seed_db) if args.seed_db else None
-                request = export(ledger, args.arm, feed, learning=args.learning, seed=seed)
+                legacy = Ledger(args.legacy_a_db) if args.legacy_a_db else None
+                request = export(ledger, args.arm, feed, learning=args.learning, seed=seed, legacy=legacy)
         else:
-            request = export(ledger, args.arm)
+            request = export(ledger, args.arm, learning=args.learning)
         digest = ledger.add(now(), "bridge_request", request)
         Path(args.file).write_text(canonical({**request, "request_sha256": digest}) + "\n")
         print(digest)

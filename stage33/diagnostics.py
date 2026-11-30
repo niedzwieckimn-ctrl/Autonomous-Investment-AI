@@ -74,7 +74,7 @@ def report(ledger):
                 result = dict(actual=actual, expected=f["expected"], actual_label=actual_label,
                               predicted=predicted, hit=predicted == actual_label,
                               absolute_error=abs(f["expected"]-actual),
-                              coverage=f["lower"] <= actual <= f["upper"],
+                              coverage=f["lower"] <= actual <= f["upper"], interval_width=f["upper"]-f["lower"],
                               brier=sum((f[k]-(k == actual_label))**2 for k in ("up","down","flat")),
                               flat_hit=actual_label == "flat", continuation_hit=baseline == actual_label)
                 if key in case.get("mark_quotes", {}):
@@ -92,7 +92,7 @@ def report(ledger):
                                          p_profit=forecast["p_profit"]))
             output.append(row)
     summary = {k: {"n": len(rows), **{m:mean(r[m] for r in rows) for m in
-                   ("hit","absolute_error","coverage","brier","flat_hit","continuation_hit")}}
+                   ("hit","absolute_error","coverage","interval_width","brier","flat_hit","continuation_hit")}}
                for k,rows in values.items()}
     economic_metrics = dict(n=len(economic), positive=sum(v["actual_net"] > 0 for v in economic))
     if economic:

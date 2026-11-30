@@ -30,3 +30,9 @@ compares only the four sealed alternatives that could be executed. MFE/MAE
 of holdings, if measured, are quote-path diagnostics. No controlled A/B
 effect, profits or hypothesis changes are inferred from before/after scores
 in the assisted arm.
+
+Before opening the first 33C context, admit the original fully settled 33A
+WAIT record as a separate legacy seed. It was generated in an earlier pilot
+and is not the 33C control. Its provenance and checkpoint timing are retained.
+The full 33B backup is independently secured. Include any 33B checkpoints
+that were verified and mature at the new decision cutoff.
