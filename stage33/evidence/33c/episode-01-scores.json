@@ -1,0 +1,232 @@
+{
+  "decisions": [
+    {
+      "observed": 1796071080487,
+      "accepted": 1796071111941,
+      "arm": "B",
+      "action": "WAIT",
+      "forecasts": {
+        "BTCUSDT/1": {
+          "actual": 0.0007838101941732845,
+          "expected": 0.00024,
+          "actual_label": "up",
+          "predicted": "up",
+          "hit": true,
+          "absolute_error": 0.0005438101941732845,
+          "coverage": true,
+          "interval_width": 0.0043,
+          "brier": 0.49140000000000006,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 58223.0,
+            "ask_qty": 2.687,
+            "bid": 58222.9,
+            "bid_qty": 7.019,
+            "event": 1796071140532,
+            "exchange_event": 1796071140532,
+            "received": 1796071140587,
+            "update_id": 12288830071811
+          }
+        },
+        "BTCUSDT/15": "PENDING",
+        "BTCUSDT/5": "PENDING",
+        "BTCUSDT/60": "PENDING",
+        "ETHUSDT/1": {
+          "actual": 0.0012554116550202998,
+          "expected": 0.00010999999999999999,
+          "actual_label": "up",
+          "predicted": "flat",
+          "hit": false,
+          "absolute_error": 0.0011454116550202998,
+          "coverage": true,
+          "interval_width": 0.004,
+          "brier": 0.6518,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1627.01,
+            "ask_qty": 203.507,
+            "bid": 1627.0,
+            "bid_qty": 5.234,
+            "event": 1796071140489,
+            "exchange_event": 1796071140489,
+            "received": 1796071140544,
+            "update_id": 12288830064415
+          }
+        },
+        "ETHUSDT/15": "PENDING",
+        "ETHUSDT/5": "PENDING",
+        "ETHUSDT/60": "PENDING"
+      },
+      "alternatives": {
+        "BTCUSDT LONG": {
+          "last_rejection": {
+            "at": 1796071131904,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "BTCUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796071131904,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT LONG": {
+          "last_rejection": {
+            "at": 1796071131902,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796071112301,
+            "reason": "quote chronology"
+          },
+          "status": "closed",
+          "fills": [
+            {
+              "action": "OPEN",
+              "fee": 0.05,
+              "price": 1625.454844,
+              "qty": 0.06152124149688159,
+              "quote_event": 1796071111942,
+              "side": "SHORT",
+              "slippage": 0.020004000800152584,
+              "spread": 0.00030760620748412817,
+              "symbol": "ETHUSDT",
+              "time": 1796071112304
+            },
+            {
+              "action": "INVALIDATED",
+              "costs": 0.10006584649238032,
+              "entry_time": 1796071112304,
+              "fee": 0.050065846492380314,
+              "fees_total": 0.10006584649238032,
+              "funding": 0.0,
+              "gross": -0.13169298476063504,
+              "net": -0.23175883125301536,
+              "price": 1627.595454,
+              "qty": 0.06152124149688159,
+              "quote_event": 1796071134516,
+              "slippage": 0.040026334930280905,
+              "spread": 0.02583892142868775,
+              "symbol": "ETHUSDT",
+              "time": 1796071134572
+            }
+          ]
+        }
+      },
+      "real_fills": []
+    }
+  ],
+  "prediction_metrics": {
+    "all": {
+      "n": 2,
+      "hit": 0.5,
+      "absolute_error": 0.0008446109245967921,
+      "coverage": 1,
+      "interval_width": 0.00415,
+      "brier": 0.5716000000000001,
+      "flat_hit": 0,
+      "continuation_hit": 0
+    },
+    "BTCUSDT": {
+      "n": 1,
+      "hit": 1,
+      "absolute_error": 0.0005438101941732845,
+      "coverage": 1,
+      "interval_width": 0.0043,
+      "brier": 0.49140000000000006,
+      "flat_hit": 0,
+      "continuation_hit": 0
+    },
+    "1": {
+      "n": 2,
+      "hit": 0.5,
+      "absolute_error": 0.0008446109245967921,
+      "coverage": 1,
+      "interval_width": 0.00415,
+      "brier": 0.5716000000000001,
+      "flat_hit": 0,
+      "continuation_hit": 0
+    },
+    "ETHUSDT": {
+      "n": 1,
+      "hit": 0,
+      "absolute_error": 0.0011454116550202998,
+      "coverage": 1,
+      "interval_width": 0.004,
+      "brier": 0.6518,
+      "flat_hit": 0,
+      "continuation_hit": 0
+    }
+  },
+  "books": {
+    "A": {
+      "cash": 1000,
+      "fills": [],
+      "positions": {}
+    },
+    "B": {
+      "cash": 1000,
+      "fills": [],
+      "positions": {}
+    }
+  },
+  "alternative_metrics": {
+    "n": 1,
+    "positive": 0,
+    "net_mae": 0.16175883125301535,
+    "profit_brier": 0.17639999999999997
+  },
+  "trading": {
+    "A": {
+      "long": 0,
+      "short": 0,
+      "entries": 0,
+      "exits": 0,
+      "gross_after_spread_slippage": 0,
+      "gross_from_mid": 0,
+      "fees": 0,
+      "spread": 0,
+      "slippage": 0,
+      "funding": 0,
+      "net_vs_cash": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "realized_drawdown": 0.0,
+      "double_costs": 0,
+      "without_best": 0,
+      "open_positions": 0
+    },
+    "B": {
+      "long": 0,
+      "short": 0,
+      "entries": 0,
+      "exits": 0,
+      "gross_after_spread_slippage": 0,
+      "gross_from_mid": 0,
+      "fees": 0,
+      "spread": 0,
+      "slippage": 0,
+      "funding": 0,
+      "net_vs_cash": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "realized_drawdown": 0.0,
+      "double_costs": 0,
+      "without_best": 0,
+      "open_positions": 0
+    }
+  }
+}

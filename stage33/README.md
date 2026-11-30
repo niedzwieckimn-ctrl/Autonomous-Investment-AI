@@ -107,3 +107,26 @@ processing time. Re-running it resumes after the verified quote cursor. The
 collector records connection losses and both exchange and local timestamps.
 The aggregate trade subscription reports exchange-aggregated events rather than
 individual trades. Marketable fills at public best levels are a simulation.
+
+## Stage 33C sequential economic memory
+
+Use the verified copy of the preceding pilot as the optional seed. The 33A
+legacy flag admits only a completed historical arm A and keeps its provenance.
+The new pilot uses one assisted arm B. No isolated comparison has been run.
+
+```sh
+python bridge.py export --learning --arm B --db pilot.sqlite --feed feed.sqlite \
+  --seed-db 33b-verified/pilot.sqlite --legacy-a-db 33a.sqlite --file context.json
+python economic_memory.py --db pilot.sqlite --file context.json --limit 3 \
+  --fields BTCUSDT.buy_share ETHUSDT.buy_share relative_return5 \
+  --question 'How did earlier relative-flow setups settle after costs?'
+python bridge.py submit --db pilot.sqlite --file response.json
+```
+
+The feature list above is an example. Let the model choose features and
+record the query. A decision using a nonempty memory needs a review of
+retrieved IDs with similarity, difference, economic outcome and effect.
+Continue quote capture while the model uses the sealed context. After
+T0 + 60 minutes + 5 seconds and plan settlement, run the PAPER pump and
+backup commands. Export the next decision only after checking the ledger
+and backup. Leave absent quote windows missing. See PROTOCOL-33C.md.
