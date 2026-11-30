@@ -1,0 +1,49 @@
+# Stage 33 — AI Trader PAPER prototype
+
+This is an isolated research prototype. It starts with empty experience memory.
+The legacy repository was inspected for PAPER, persistence and research code.
+Legacy Spot strategy and execution code are separate and do not drive this runner.
+
+| Function | Module |
+|---|---|
+| Binance observations, pre-decision features, analysis triggers | market.py |
+| Stateless model, Python statistical tool, forecast and plan validation | intelligence.py |
+| Quote-side PAPER fills, collateral, funding and exits | paper.py |
+| Two books, frozen alternatives, quote-by-quote transitions and maturity | replay.py |
+| SQLite checkpoints, verification and mature B-only similarity retrieval | ledger.py |
+| Probe, PAPER driver and backup commands | run.py |
+| Descriptive forecast and outcome scoring | evaluation.py |
+
+Python 3.11+ standard library only. From this directory:
+
+```sh
+python -m unittest discover -s tests -v
+python run.py probe --db probe.sqlite
+python run.py verify --db probe.sqlite
+python run.py backup --db probe.sqlite --destination probe-backup.sqlite
+python run.py verify --db probe-backup.sqlite
+python evaluation.py probe.sqlite
+```
+
+For the real model set OPENAI_API_KEY and STAGE33_MODEL through the environment
+using a model supporting Chat Completions tools and JSON mode. Run
+`python run.py paper --db experiment.sqlite --frames 3`. Never reuse a probe DB
+for a research run. Run a single writer per experiment. The model adapter sends
+market context and, for B, mature research records to the API. Keep credentials
+and runtime ledgers out of Git. No private market endpoints are used.
+
+To resume on a new machine, check out the research branch, restore the separately
+exported SQLite file, and compare the verification record count and tip digest
+with the saved values. Run tests and resume with the same model and configuration.
+Use the SQLite backup command rather than copying an actively written DB file.
+The chain detects record mutation but requires an independently retained tip
+to detect truncation or full chain replacement.
+
+Limits: REST polling is synchronous, including paired model calls. Quotes between
+polls are unavailable; stop/target chronology and second-scale execution cannot
+be established. The bounded Python tool computes descriptive OHLCV statistics;
+arbitrary Python, chart input and model-driven postmortem calls are not included.
+There is no continuously running WebSocket collector, promoted strategy or live
+routing. Costs are protocol assumptions, not measured exchange fees or actual
+fill quality. Production historical ingestion, cost stress replay and statistical
+inference remain to be verified before an economic campaign.

@@ -1,0 +1,170 @@
+"""Stateful paired PAPER replay on an incrementally consumed quote stream."""
+from copy import deepcopy
+
+from intelligence import ACTIONS, HORIZONS, check
+from ledger import similar
+from market import SYMBOLS, features
+from paper import close, exit_reason, funding, open_position, portfolio
+
+
+def initial():
+    return {"books": {arm: portfolio() for arm in ("A", "B")}, "cases": {}, "cursor": 0}
+
+
+def restore(ledger):
+    state = initial()
+    for _, kind, payload, _ in ledger.records():
+        if kind == "checkpoint":
+            state = {k: v for k, v in payload.items() if k != "matured"}
+    return state
+
+
+def inputs(ledger, state, arm, snapshot):
+    vector = features(snapshot)
+    return deepcopy(state["books"][arm]), (
+        similar(ledger.records(), snapshot["available"], vector) if arm == "B" else [])
+
+
+def freeze(ledger, state, snapshot, decisions, frozen_at):
+    observed = snapshot["available"]
+    if not state["cursor"] <= observed <= frozen_at or set(decisions) != {"A", "B"}:
+        raise ValueError("invalid paired cutoff")
+    for market in snapshot["markets"].values():
+        for row in [market["quote"], *(r for rows in market["candles"].values() for r in rows)]:
+            if not row["event"] <= row["received"] <= observed:
+                raise ValueError("observation lookahead")
+    case = dict(observed=observed, frozen_at=frozen_at, snapshot=snapshot,
+                features=features(snapshot), decisions=decisions, arms={}, marks={})
+    for arm, decision in decisions.items():
+        check(decision)
+        case["arms"][arm] = dict(pending_real=True, real_fills=[], alternatives={
+            action: dict(book=portfolio(), status="pending") for action in ACTIONS})
+    state = deepcopy(state)
+    for older in state["cases"].values():
+        for info in older["arms"].values():
+            info["pending_real"] = False
+    if str(frozen_at) in state["cases"]:
+        raise ValueError("duplicate decision time")
+    state["cases"][str(frozen_at)] = case
+    ledger.add(frozen_at, "checkpoint", state)
+    return state
+
+
+def try_entry(book, plan, quotes, at, frozen):
+    if at > frozen + plan["entry_ms"]:
+        return "unfilled"
+    symbol = plan["symbol"]
+    if symbol in quotes:
+        try:
+            open_position(book, plan, quotes[symbol], at, frozen)
+        except ValueError:
+            pass
+        else:
+            return "open"
+    return "pending"
+
+
+def auto_exit(book, quotes, at, funding_rows):
+    results = []
+    for row in funding_rows:
+        funding(book, row["symbol"], row["rate"], row["mark"], row["event"])
+    for symbol, position in list(book["positions"].items()):
+        if symbol not in quotes:
+            continue
+        reason = exit_reason(position, quotes[symbol], at)
+        if reason:
+            try:
+                results.append(close(book, symbol, quotes[symbol], at, reason=reason))
+            except ValueError:
+                continue
+    return results
+
+
+def advance(ledger, state, at, quotes, funding_rows=()):
+    if at <= state["cursor"]:
+        raise ValueError("repeated or unordered frame")
+    for row in funding_rows:
+        if not state["cursor"] < row["event"] <= at:
+            raise ValueError("unordered funding")
+    state = deepcopy(state)
+    state["cursor"] = at
+    # Funding and automatic exits belong to the book even if a different case is active.
+    for arm, book in state["books"].items():
+        exits = auto_exit(book, quotes, at, funding_rows)
+        for row in exits:
+            for case in state["cases"].values():
+                info = case["arms"][arm]
+                if row["symbol"] == info.get("opened_symbol") and not info.get("real_closed"):
+                    info["real_closed"] = True
+                    info["real_fills"].append(row)
+    for case in state["cases"].values():
+        frozen = case["frozen_at"]
+        for symbol, quote in quotes.items():
+            for h in HORIZONS:
+                target = case["observed"] + h * 60_000
+                key = f"{symbol}/{h}"
+                if key not in case["marks"] and target <= quote["event"] <= target+5000:
+                    if quote["event"] <= quote["received"] <= at and 0 < quote["bid"] <= quote["ask"]:
+                        old = case["snapshot"]["markets"][symbol]["quote"]
+                        case["marks"][key] = (quote["bid"]+quote["ask"])/(old["bid"]+old["ask"])-1
+        for arm, info in case["arms"].items():
+            if at <= frozen:
+                continue
+            decision = case["decisions"][arm]
+            action, book = decision["action"], state["books"][arm]
+            if info["pending_real"]:
+                if action in ACTIONS:
+                    plan = decision["alternatives"][action]["plan"]
+                    result = try_entry(book, plan, quotes, at, frozen)
+                    info["pending_real"] = result == "pending"
+                    if result == "open":
+                        info["opened_symbol"] = plan["symbol"]
+                elif action in ("CLOSE", "REDUCE"):
+                    symbol = decision["symbol"]
+                    if symbol not in book["positions"] or at > frozen + 120_000:
+                        info["pending_real"] = False
+                    elif symbol in quotes:
+                        try:
+                            row = close(book, symbol, quotes[symbol], at, decision.get("fraction", 1.),
+                                        reason=action, earliest=frozen+1)
+                        except ValueError:
+                            pass
+                        else:
+                            info["pending_real"] = False
+                            info["real_fills"].append(row)
+                            if action == "CLOSE":
+                                for origin in state["cases"].values():
+                                    details = origin["arms"][arm]
+                                    if details.get("opened_symbol") == symbol and not details.get("real_closed"):
+                                        details["real_closed"] = True
+                else:
+                    info["pending_real"] = False
+            for key, item in info["alternatives"].items():
+                if item["status"] == "open":
+                    if auto_exit(item["book"], quotes, at, funding_rows):
+                        item["status"] = "closed"
+                if item["status"] == "pending":
+                    item["status"] = try_entry(item["book"], decision["alternatives"][key]["plan"],
+                                               quotes, at, frozen)
+    ledger.add(at, "checkpoint", state)
+    return state
+
+
+def mature(ledger, state, at):
+    if at < state["cursor"]:
+        raise ValueError("settlement before cursor")
+    # Keep case and experience copies in the same journal transaction via one checkpoint.
+    state = deepcopy(state)
+    ready = []
+    for key, case in list(state["cases"].items()):
+        if at < case["observed"] + 3_605_000:
+            continue
+        if any(arm["pending_real"] or (arm.get("opened_symbol") and not arm.get("real_closed"))
+               or any(a["status"] in ("open", "pending") for a in arm["alternatives"].values())
+               for arm in case["arms"].values()):
+            continue
+        del state["cases"][key]
+        ready.append(case)
+    state["cursor"] = at
+    ledger.add(at, "checkpoint", {**state, "matured": ready})
+    return state
