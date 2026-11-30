@@ -1,0 +1,1656 @@
+{
+  "decisions": [
+    {
+      "observed": 1796067800788,
+      "accepted": 1796067830722,
+      "arm": "B",
+      "action": "WAIT",
+      "forecasts": {
+        "BTCUSDT/1": {
+          "actual": -0.0003867943259850959,
+          "expected": 0.00024,
+          "actual_label": "flat",
+          "predicted": "up",
+          "hit": false,
+          "absolute_error": 0.0006267943259850959,
+          "coverage": true,
+          "brier": 0.6661999999999999,
+          "flat_hit": true,
+          "continuation_hit": false
+        },
+        "BTCUSDT/15": {
+          "actual": -0.000828599400554686,
+          "expected": -0.00063,
+          "actual_label": "down",
+          "predicted": "down",
+          "hit": true,
+          "absolute_error": 0.00019859940055468592,
+          "coverage": true,
+          "brier": 0.42540000000000006,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 58122.3,
+            "ask_qty": 7.518,
+            "bid": 58122.2,
+            "bid_qty": 0.259,
+            "event": 1796068700794,
+            "exchange_event": 1796068700794,
+            "received": 1796068700850,
+            "update_id": 12288519594446
+          }
+        },
+        "BTCUSDT/5": {
+          "actual": -0.0011827310945677905,
+          "expected": -8e-05,
+          "actual_label": "down",
+          "predicted": "down",
+          "hit": true,
+          "absolute_error": 0.0011027310945677905,
+          "coverage": true,
+          "brier": 0.5798,
+          "flat_hit": false,
+          "continuation_hit": false
+        },
+        "BTCUSDT/60": "PENDING",
+        "ETHUSDT/1": {
+          "actual": -8.91605381605487e-05,
+          "expected": 0.00034,
+          "actual_label": "flat",
+          "predicted": "up",
+          "hit": false,
+          "absolute_error": 0.0004291605381605487,
+          "coverage": true,
+          "brier": 0.7135999999999999,
+          "flat_hit": true,
+          "continuation_hit": false
+        },
+        "ETHUSDT/15": {
+          "actual": -0.0012882160513565388,
+          "expected": -0.00052,
+          "actual_label": "down",
+          "predicted": "down",
+          "hit": true,
+          "absolute_error": 0.0007682160513565389,
+          "coverage": true,
+          "brier": 0.44460000000000005,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1624.19,
+            "ask_qty": 222.863,
+            "bid": 1624.18,
+            "bid_qty": 2.84,
+            "event": 1796068700801,
+            "exchange_event": 1796068700802,
+            "received": 1796068700857,
+            "update_id": 12288519595990
+          }
+        },
+        "ETHUSDT/5": {
+          "actual": -0.0014480901197824192,
+          "expected": 0.00016,
+          "actual_label": "down",
+          "predicted": "up",
+          "hit": false,
+          "absolute_error": 0.0016080901197824192,
+          "coverage": true,
+          "brier": 0.645,
+          "flat_hit": false,
+          "continuation_hit": false
+        },
+        "ETHUSDT/60": "PENDING"
+      },
+      "alternatives": {
+        "BTCUSDT LONG": {
+          "last_rejection": {
+            "at": 1796067830777,
+            "reason": "quote chronology"
+          },
+          "status": "closed",
+          "fills": [
+            {
+              "action": "OPEN",
+              "fee": 0.05,
+              "price": 58143.72642,
+              "qty": 0.0017198760065299577,
+              "symbol": "BTCUSDT",
+              "time": 1796067830779
+            },
+            {
+              "action": "INVALIDATED",
+              "costs": 0.09992188381654124,
+              "entry_time": 1796067830779,
+              "fee": 0.049921883816541245,
+              "fees_total": 0.09992188381654124,
+              "funding": 0.0,
+              "gross": -0.15623236691749542,
+              "net": -0.25615425073403664,
+              "price": 58052.8871,
+              "qty": 0.0017198760065299577,
+              "quote_event": 1796067996505,
+              "symbol": "BTCUSDT",
+              "time": 1796067996580
+            }
+          ]
+        },
+        "BTCUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796067850686,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT LONG": {
+          "last_rejection": {
+            "at": 1796067830763,
+            "reason": "quote chronology"
+          },
+          "status": "closed",
+          "fills": [
+            {
+              "action": "OPEN",
+              "fee": 0.05,
+              "price": 1625.7250800000002,
+              "qty": 0.06151101513424397,
+              "symbol": "ETHUSDT",
+              "time": 1796067830787
+            },
+            {
+              "action": "INVALIDATED",
+              "costs": 0.09993080502885518,
+              "entry_time": 1796067830787,
+              "fee": 0.049930805028855184,
+              "fees_total": 0.09993080502885518,
+              "funding": 0.0,
+              "gross": -0.13838994228963833,
+              "net": -0.2383207473184935,
+              "price": 1623.47524,
+              "qty": 0.06151101513424397,
+              "quote_event": 1796067944284,
+              "symbol": "ETHUSDT",
+              "time": 1796067944340
+            }
+          ]
+        },
+        "ETHUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796067850624,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        }
+      },
+      "real_fills": []
+    },
+    {
+      "observed": 1796067860568,
+      "accepted": 1796067879279,
+      "arm": "B",
+      "action": "WAIT",
+      "forecasts": {
+        "BTCUSDT/1": {
+          "actual": -0.00040930075780831743,
+          "expected": -0.00021999999999999998,
+          "actual_label": "flat",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.00018930075780831745,
+          "coverage": true,
+          "brier": 0.645,
+          "flat_hit": true,
+          "continuation_hit": false
+        },
+        "BTCUSDT/15": {
+          "actual": -0.0013362465916683108,
+          "expected": -0.001,
+          "actual_label": "down",
+          "predicted": "down",
+          "hit": true,
+          "absolute_error": 0.0003362465916683108,
+          "coverage": true,
+          "brier": 0.35059999999999997,
+          "flat_hit": false,
+          "continuation_hit": true,
+          "quote": {
+            "ask": 58070.3,
+            "ask_qty": 4.547,
+            "bid": 58070.2,
+            "bid_qty": 3.205,
+            "event": 1796068760622,
+            "exchange_event": 1796068760623,
+            "received": 1796068760701,
+            "update_id": 12288526973333
+          }
+        },
+        "BTCUSDT/5": {
+          "actual": -0.0014308329012457932,
+          "expected": -0.00055,
+          "actual_label": "down",
+          "predicted": "down",
+          "hit": true,
+          "absolute_error": 0.0008808329012457932,
+          "coverage": true,
+          "brier": 0.40580000000000005,
+          "flat_hit": false,
+          "continuation_hit": true,
+          "quote": {
+            "ask": 58064.8,
+            "ask_qty": 10.312,
+            "bid": 58064.7,
+            "bid_qty": 2.345,
+            "event": 1796068160573,
+            "exchange_event": 1796068160573,
+            "received": 1796068160629,
+            "update_id": 12288459418167
+          }
+        },
+        "BTCUSDT/60": "PENDING",
+        "ETHUSDT/1": {
+          "actual": -0.000701048805911153,
+          "expected": -0.00032,
+          "actual_label": "down",
+          "predicted": "down",
+          "hit": true,
+          "absolute_error": 0.000381048805911153,
+          "coverage": true,
+          "brier": 0.49140000000000006,
+          "flat_hit": false,
+          "continuation_hit": false
+        },
+        "ETHUSDT/15": {
+          "actual": -0.0026812042050630147,
+          "expected": -0.00086,
+          "actual_label": "down",
+          "predicted": "down",
+          "hit": true,
+          "absolute_error": 0.0018212042050630146,
+          "coverage": true,
+          "brier": 0.38480000000000003,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1621.78,
+            "ask_qty": 57.233,
+            "bid": 1621.77,
+            "bid_qty": 54.559,
+            "event": 1796068760587,
+            "exchange_event": 1796068760587,
+            "received": 1796068760701,
+            "update_id": 12288526970611
+          }
+        },
+        "ETHUSDT/5": {
+          "actual": -0.0022814833946751545,
+          "expected": -0.00058,
+          "actual_label": "down",
+          "predicted": "down",
+          "hit": true,
+          "absolute_error": 0.0017014833946751545,
+          "coverage": true,
+          "brier": 0.40740000000000004,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1622.43,
+            "ask_qty": 70.054,
+            "bid": 1622.42,
+            "bid_qty": 15.869,
+            "event": 1796068160601,
+            "exchange_event": 1796068160601,
+            "received": 1796068160657,
+            "update_id": 12288459420643
+          }
+        },
+        "ETHUSDT/60": "PENDING"
+      },
+      "alternatives": {
+        "BTCUSDT LONG": {
+          "last_rejection": {
+            "at": 1796067895203,
+            "reason": "entry condition"
+          },
+          "status": "closed",
+          "fills": [
+            {
+              "action": "OPEN",
+              "fee": 0.05,
+              "price": 58129.42356,
+              "qty": 0.0017202991854337252,
+              "quote_event": 1796067895146,
+              "side": "LONG",
+              "slippage": 0.019996000799840027,
+              "spread": 0.004128718045043444,
+              "symbol": "BTCUSDT",
+              "time": 1796067895204
+            },
+            {
+              "action": "INVALIDATED",
+              "costs": 0.09993416719510301,
+              "entry_time": 1796067895204,
+              "fee": 0.04993416719510301,
+              "fees_total": 0.09993416719510301,
+              "funding": 0.0,
+              "gross": -0.13166560979398603,
+              "net": -0.23159977698908904,
+              "price": 58052.8871,
+              "qty": 0.0017202991854337252,
+              "quote_event": 1796067996505,
+              "slippage": 0.039973663210363476,
+              "spread": 0.007053226660282028,
+              "symbol": "BTCUSDT",
+              "time": 1796067996580
+            }
+          ]
+        },
+        "BTCUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796067899273,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT LONG": {
+          "last_rejection": {
+            "at": 1796067888535,
+            "reason": "entry condition"
+          },
+          "status": "closed",
+          "fills": [
+            {
+              "action": "OPEN",
+              "fee": 0.05,
+              "price": 1625.9451239999999,
+              "qty": 0.061502690665223216,
+              "quote_event": 1796067888391,
+              "side": "LONG",
+              "slippage": 0.01999600079983756,
+              "spread": 0.0003075134533258364,
+              "symbol": "ETHUSDT",
+              "time": 1796067888541
+            },
+            {
+              "action": "INVALIDATED",
+              "costs": 0.09991051985835656,
+              "entry_time": 1796067888541,
+              "fee": 0.04991051985835655,
+              "fees_total": 0.09991051985835656,
+              "funding": 0.0,
+              "gross": -0.1789602832868986,
+              "net": -0.27887080314525514,
+              "price": 1623.035328,
+              "qty": 0.061502690665223216,
+              "quote_event": 1796067948525,
+              "slippage": 0.039964202383494705,
+              "spread": 0.0006150269066516728,
+              "symbol": "ETHUSDT",
+              "time": 1796067948581
+            }
+          ]
+        },
+        "ETHUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796067899277,
+            "reason": "insufficient best-level liquidity"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        }
+      },
+      "real_fills": []
+    },
+    {
+      "observed": 1796067922785,
+      "accepted": 1796067951070,
+      "arm": "B",
+      "action": "WAIT",
+      "forecasts": {
+        "BTCUSDT/1": {
+          "actual": -0.0008206148073661712,
+          "expected": -8.999999999999999e-05,
+          "actual_label": "down",
+          "predicted": "flat",
+          "hit": false,
+          "absolute_error": 0.0007306148073661712,
+          "coverage": true,
+          "brier": 0.6398,
+          "flat_hit": false,
+          "continuation_hit": false
+        },
+        "BTCUSDT/15": "PENDING",
+        "BTCUSDT/5": {
+          "actual": -0.0008619036027053273,
+          "expected": -0.00046,
+          "actual_label": "down",
+          "predicted": "down",
+          "hit": true,
+          "absolute_error": 0.0004019036027053273,
+          "coverage": true,
+          "brier": 0.42180000000000006,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 58077.1,
+            "ask_qty": 6.188,
+            "bid": 58077.0,
+            "bid_qty": 3.197,
+            "event": 1796068222795,
+            "exchange_event": 1796068222795,
+            "received": 1796068222854,
+            "update_id": 12288466007214
+          }
+        },
+        "BTCUSDT/60": "PENDING",
+        "ETHUSDT/1": {
+          "actual": -0.001341418765710034,
+          "expected": -0.00014000000000000001,
+          "actual_label": "down",
+          "predicted": "down",
+          "hit": true,
+          "absolute_error": 0.0012014187657100341,
+          "coverage": true,
+          "brier": 0.5864,
+          "flat_hit": false,
+          "continuation_hit": false
+        },
+        "ETHUSDT/15": "PENDING",
+        "ETHUSDT/5": {
+          "actual": -0.0015321709755128365,
+          "expected": -0.00062,
+          "actual_label": "down",
+          "predicted": "down",
+          "hit": true,
+          "absolute_error": 0.0009121709755128365,
+          "coverage": true,
+          "brier": 0.3902,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1622.66,
+            "ask_qty": 136.615,
+            "bid": 1622.65,
+            "bid_qty": 1.024,
+            "event": 1796068222787,
+            "exchange_event": 1796068222787,
+            "received": 1796068222844,
+            "update_id": 12288466005592
+          }
+        },
+        "ETHUSDT/60": "PENDING"
+      },
+      "alternatives": {
+        "BTCUSDT LONG": {
+          "last_rejection": {
+            "at": 1796067962538,
+            "reason": "entry condition"
+          },
+          "status": "closed",
+          "fills": [
+            {
+              "action": "OPEN",
+              "fee": 0.05,
+              "price": 58107.81924,
+              "qty": 0.0017209387877210585,
+              "quote_event": 1796067962213,
+              "side": "LONG",
+              "slippage": 0.019996000799840017,
+              "spread": 8.604693938480078e-05,
+              "symbol": "BTCUSDT",
+              "time": 1796067962545
+            },
+            {
+              "action": "INVALIDATED",
+              "costs": 0.09994886123694083,
+              "entry_time": 1796067962545,
+              "fee": 0.049948861236940825,
+              "fees_total": 0.09994886123694083,
+              "funding": 0.0,
+              "gross": -0.10227752611835596,
+              "net": -0.2022263873552968,
+              "price": 58048.388,
+              "qty": 0.0017209387877210585,
+              "quote_event": 1796068002982,
+              "slippage": 0.03997954200285865,
+              "spread": 0.00017209387876960155,
+              "symbol": "BTCUSDT",
+              "time": 1796068003353
+            }
+          ]
+        },
+        "BTCUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796067971061,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT LONG": {
+          "last_rejection": {
+            "at": 1796067951106,
+            "reason": "quote chronology"
+          },
+          "status": "closed",
+          "fills": [
+            {
+              "action": "OPEN",
+              "fee": 0.05,
+              "price": 1623.944724,
+              "qty": 0.06157845062219002,
+              "quote_event": 1796067951196,
+              "side": "LONG",
+              "slippage": 0.01999600079984374,
+              "spread": 0.0003078922531106701,
+              "symbol": "ETHUSDT",
+              "time": 1796067951251
+            },
+            {
+              "action": "INVALIDATED",
+              "costs": 0.09994829743971015,
+              "entry_time": 1796067951251,
+              "fee": 0.049948297439710146,
+              "fees_total": 0.09994829743971015,
+              "funding": 0.0,
+              "gross": -0.10340512057970337,
+              "net": -0.20335341801941353,
+              "price": 1622.265482,
+              "qty": 0.06157845062219002,
+              "quote_event": 1796067962324,
+              "slippage": 0.03997931643884933,
+              "spread": 0.0006157845062213402,
+              "symbol": "ETHUSDT",
+              "time": 1796067962935
+            }
+          ]
+        },
+        "ETHUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796067967219,
+            "reason": "entry condition"
+          },
+          "reason": "mid drift exceeded 20 bps",
+          "status": "unfilled",
+          "fills": []
+        }
+      },
+      "real_fills": []
+    },
+    {
+      "observed": 1796067985039,
+      "accepted": 1796068004450,
+      "arm": "B",
+      "action": "WAIT",
+      "forecasts": {
+        "BTCUSDT/1": {
+          "actual": -0.0002100502140534033,
+          "expected": -0.00021999999999999998,
+          "actual_label": "flat",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 9.949785946596686e-06,
+          "coverage": true,
+          "brier": 0.6695999999999999,
+          "flat_hit": true,
+          "continuation_hit": true
+        },
+        "BTCUSDT/15": "PENDING",
+        "BTCUSDT/5": {
+          "actual": 0.0004493697202283542,
+          "expected": -0.00054,
+          "actual_label": "flat",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.0009893697202283543,
+          "coverage": true,
+          "brier": 0.8618,
+          "flat_hit": true,
+          "continuation_hit": true,
+          "quote": {
+            "ask": 58107.5,
+            "ask_qty": 7.391,
+            "bid": 58107.4,
+            "bid_qty": 3.11,
+            "event": 1796068285043,
+            "exchange_event": 1796068285043,
+            "received": 1796068285179,
+            "update_id": 12288473072612
+          }
+        },
+        "BTCUSDT/60": "PENDING",
+        "ETHUSDT/1": {
+          "actual": 0.00013557441957212646,
+          "expected": -0.00035000000000000005,
+          "actual_label": "flat",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.0004855744195721265,
+          "coverage": true,
+          "brier": 0.7637999999999999,
+          "flat_hit": true,
+          "continuation_hit": false
+        },
+        "ETHUSDT/15": "PENDING",
+        "ETHUSDT/5": {
+          "actual": 0.0011523825663619647,
+          "expected": -0.00082,
+          "actual_label": "up",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.0019723825663619647,
+          "coverage": true,
+          "brier": 0.8106,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1624.6,
+            "ask_qty": 0.886,
+            "bid": 1624.59,
+            "bid_qty": 173.915,
+            "event": 1796068285043,
+            "exchange_event": 1796068285044,
+            "received": 1796068285179,
+            "update_id": 12288473072697
+          }
+        },
+        "ETHUSDT/60": "PENDING"
+      },
+      "alternatives": {
+        "BTCUSDT LONG": {
+          "last_rejection": {
+            "at": 1796068004506,
+            "reason": "quote chronology"
+          },
+          "status": "closed",
+          "fills": [
+            {
+              "action": "OPEN",
+              "fee": 0.05,
+              "price": 58062.610199999996,
+              "qty": 0.0017222787548741652,
+              "quote_event": 1796068004457,
+              "side": "LONG",
+              "slippage": 0.019996000799832332,
+              "spread": 8.611393774245513e-05,
+              "symbol": "BTCUSDT",
+              "time": 1796068004512
+            },
+            {
+              "action": "TIME",
+              "costs": 0.10001117101001429,
+              "entry_time": 1796068004512,
+              "fee": 0.05001117101001429,
+              "fees_total": 0.10001117101001429,
+              "funding": 0.0,
+              "gross": 0.022342020028579,
+              "net": -0.07766915098143529,
+              "price": 58075.582559999995,
+              "qty": 0.0017222787548741652,
+              "quote_event": 1796068184495,
+              "slippage": 0.040004470897860765,
+              "spread": 0.00017222787549117587,
+              "symbol": "BTCUSDT",
+              "time": 1796068184551
+            }
+          ]
+        },
+        "BTCUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796068024438,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT LONG": {
+          "last_rejection": {
+            "at": 1796068004505,
+            "reason": "quote chronology"
+          },
+          "status": "closed",
+          "fills": [
+            {
+              "action": "OPEN",
+              "fee": 0.05,
+              "price": 1622.4344219999998,
+              "qty": 0.061635773159157005,
+              "quote_event": 1796068004491,
+              "side": "LONG",
+              "slippage": 0.01999600079983468,
+              "spread": 0.0003081788657955047,
+              "symbol": "ETHUSDT",
+              "time": 1796068004546
+            },
+            {
+              "action": "TIME",
+              "costs": 0.10000711831544215,
+              "entry_time": 1796068004546,
+              "fee": 0.050007118315442155,
+              "fees_total": 0.10000711831544215,
+              "funding": 0.0,
+              "gross": 0.014236630884318875,
+              "net": -0.08577048743112328,
+              "price": 1622.665402,
+              "qty": 0.061635773159157005,
+              "quote_event": 1796068184515,
+              "slippage": 0.040002849495746014,
+              "spread": 0.0006163577315910094,
+              "symbol": "ETHUSDT",
+              "time": 1796068184573
+            }
+          ]
+        },
+        "ETHUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796068024438,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        }
+      },
+      "real_fills": []
+    },
+    {
+      "observed": 1796068047586,
+      "accepted": 1796068066111,
+      "arm": "B",
+      "action": "WAIT",
+      "forecasts": {
+        "BTCUSDT/1": {
+          "actual": 0.0002462581250113338,
+          "expected": -8.999999999999999e-05,
+          "actual_label": "flat",
+          "predicted": "flat",
+          "hit": true,
+          "absolute_error": 0.00033625812501133384,
+          "coverage": true,
+          "brier": 0.5784,
+          "flat_hit": true,
+          "continuation_hit": false
+        },
+        "BTCUSDT/15": "PENDING",
+        "BTCUSDT/5": {
+          "actual": 0.0013862782561824272,
+          "expected": -0.00045,
+          "actual_label": "up",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.001836278256182427,
+          "coverage": true,
+          "brier": 0.7549999999999999,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 58149.7,
+            "ask_qty": 2.463,
+            "bid": 58149.6,
+            "bid_qty": 5.477,
+            "event": 1796068347604,
+            "exchange_event": 1796068347604,
+            "received": 1796068347660,
+            "update_id": 12288480162673
+          }
+        },
+        "BTCUSDT/60": "PENDING",
+        "ETHUSDT/1": {
+          "actual": 0.0003080534411110669,
+          "expected": 0.0003,
+          "actual_label": "flat",
+          "predicted": "up",
+          "hit": false,
+          "absolute_error": 8.053441111066943e-06,
+          "coverage": true,
+          "brier": 0.6695999999999999,
+          "flat_hit": true,
+          "continuation_hit": false
+        },
+        "ETHUSDT/15": "PENDING",
+        "ETHUSDT/5": {
+          "actual": 0.0013184687279550467,
+          "expected": 0.00014000000000000001,
+          "actual_label": "up",
+          "predicted": "up",
+          "hit": true,
+          "absolute_error": 0.0011784687279550467,
+          "coverage": true,
+          "brier": 0.5642,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1625.24,
+            "ask_qty": 71.679,
+            "bid": 1625.23,
+            "bid_qty": 79.387,
+            "event": 1796068347601,
+            "exchange_event": 1796068347601,
+            "received": 1796068347657,
+            "update_id": 12288480162515
+          }
+        },
+        "ETHUSDT/60": "PENDING"
+      },
+      "alternatives": {
+        "BTCUSDT LONG": {
+          "last_rejection": {
+            "at": 1796068066376,
+            "reason": "quote chronology"
+          },
+          "status": "closed",
+          "fills": [
+            {
+              "action": "OPEN",
+              "fee": 0.05,
+              "price": 58062.81024,
+              "qty": 0.0017222728212198915,
+              "quote_event": 1796068066149,
+              "side": "LONG",
+              "slippage": 0.019996000799843126,
+              "spread": 8.611364105974146e-05,
+              "symbol": "BTCUSDT",
+              "time": 1796068066378
+            },
+            {
+              "action": "TIME",
+              "costs": 0.10001495914504328,
+              "entry_time": 1796068066378,
+              "fee": 0.05001495914504328,
+              "fees_total": 0.10001495914504328,
+              "funding": 0.0,
+              "gross": 0.02991829008654548,
+              "net": -0.0700966690584978,
+              "price": 58080.18164,
+              "qty": 0.0017222728212198915,
+              "quote_event": 1796068246416,
+              "slippage": 0.04000598645499214,
+              "spread": 0.00017222728211948292,
+              "symbol": "BTCUSDT",
+              "time": 1796068246473
+            }
+          ]
+        },
+        "BTCUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796068086100,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT LONG": {
+          "last_rejection": {
+            "at": 1796068066376,
+            "reason": "quote chronology"
+          },
+          "status": "closed",
+          "fills": [
+            {
+              "action": "OPEN",
+              "fee": 0.05,
+              "price": 1622.4344219999998,
+              "qty": 0.061635773159157005,
+              "quote_event": 1796068066150,
+              "side": "LONG",
+              "slippage": 0.01999600079983468,
+              "spread": 0.0003081788657955047,
+              "symbol": "ETHUSDT",
+              "time": 1796068066378
+            },
+            {
+              "action": "TIME",
+              "costs": 0.10000835078436225,
+              "entry_time": 1796068066378,
+              "fee": 0.05000835078436225,
+              "fees_total": 0.10000835078436225,
+              "funding": 0.0,
+              "gross": 0.016701568724498884,
+              "net": -0.08330678205986336,
+              "price": 1622.705394,
+              "qty": 0.061635773159157005,
+              "quote_event": 1796068246326,
+              "slippage": 0.04000334258193004,
+              "spread": 0.0006163577315910094,
+              "symbol": "ETHUSDT",
+              "time": 1796068246382
+            }
+          ]
+        },
+        "ETHUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796068086103,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        }
+      },
+      "real_fills": []
+    },
+    {
+      "observed": 1796068109820,
+      "accepted": 1796068128881,
+      "arm": "B",
+      "action": "WAIT",
+      "forecasts": {
+        "BTCUSDT/1": {
+          "actual": -0.00018938268990564833,
+          "expected": -8.999999999999999e-05,
+          "actual_label": "flat",
+          "predicted": "flat",
+          "hit": true,
+          "absolute_error": 9.938268990564833e-05,
+          "coverage": true,
+          "brier": 0.5784,
+          "flat_hit": true,
+          "continuation_hit": true,
+          "quote": {
+            "ask": 58072.5,
+            "ask_qty": 1.876,
+            "bid": 58072.4,
+            "bid_qty": 3.2,
+            "event": 1796068169851,
+            "exchange_event": 1796068169852,
+            "received": 1796068169908,
+            "update_id": 12288460452129
+          }
+        },
+        "BTCUSDT/15": "PENDING",
+        "BTCUSDT/5": {
+          "actual": 0.0012309874843867696,
+          "expected": -0.0005,
+          "actual_label": "up",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.0017309874843867696,
+          "coverage": true,
+          "brier": 0.8018,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 58155.0,
+            "ask_qty": 10.564,
+            "bid": 58154.9,
+            "bid_qty": 3.262,
+            "event": 1796068409828,
+            "exchange_event": 1796068409828,
+            "received": 1796068409885,
+            "update_id": 12288487652455
+          }
+        },
+        "BTCUSDT/60": "PENDING",
+        "ETHUSDT/1": {
+          "actual": -0.0006097429533117316,
+          "expected": -0.00012,
+          "actual_label": "down",
+          "predicted": "flat",
+          "hit": false,
+          "absolute_error": 0.0004897429533117316,
+          "coverage": true,
+          "brier": 0.6398,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1622.65,
+            "ask_qty": 45.898,
+            "bid": 1622.64,
+            "bid_qty": 66.229,
+            "event": 1796068169828,
+            "exchange_event": 1796068169828,
+            "received": 1796068169886,
+            "update_id": 12288460449618
+          }
+        },
+        "ETHUSDT/15": "PENDING",
+        "ETHUSDT/5": {
+          "actual": 0.0012071678671619068,
+          "expected": -0.00063,
+          "actual_label": "up",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.0018371678671619067,
+          "coverage": true,
+          "brier": 0.8305999999999999,
+          "flat_hit": false,
+          "continuation_hit": true,
+          "quote": {
+            "ask": 1625.6,
+            "ask_qty": 89.032,
+            "bid": 1625.59,
+            "bid_qty": 64.52,
+            "event": 1796068409831,
+            "exchange_event": 1796068409831,
+            "received": 1796068409888,
+            "update_id": 12288487652719
+          }
+        },
+        "ETHUSDT/60": "PENDING"
+      },
+      "alternatives": {
+        "BTCUSDT LONG": {
+          "last_rejection": {
+            "at": 1796068148852,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "BTCUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796068148852,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT LONG": {
+          "last_rejection": {
+            "at": 1796068140615,
+            "reason": "entry condition"
+          },
+          "status": "closed",
+          "fills": [
+            {
+              "action": "OPEN",
+              "fee": 0.05,
+              "price": 1623.604656,
+              "qty": 0.06159134838056291,
+              "quote_event": 1796068140548,
+              "side": "LONG",
+              "slippage": 0.01999600079984031,
+              "spread": 0.0003079567419025345,
+              "symbol": "ETHUSDT",
+              "time": 1796068140616
+            },
+            {
+              "action": "TIME",
+              "costs": 0.10001140930455671,
+              "entry_time": 1796068140616,
+              "fee": 0.05001140930455671,
+              "fees_total": 0.10001140930455671,
+              "funding": 0.0,
+              "gross": 0.02281860911342651,
+              "net": -0.0771928001911302,
+              "price": 1623.97514,
+              "qty": 0.06159134838056291,
+              "quote_event": 1796068320572,
+              "slippage": 0.04000456623474654,
+              "spread": 0.000615913483805069,
+              "symbol": "ETHUSDT",
+              "time": 1796068320630
+            }
+          ]
+        },
+        "ETHUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796068148857,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        }
+      },
+      "real_fills": []
+    },
+    {
+      "observed": 1796068172356,
+      "accepted": 1796068191035,
+      "arm": "B",
+      "action": "WAIT",
+      "forecasts": {
+        "BTCUSDT/1": {
+          "actual": 0.00029788373408434765,
+          "expected": -0.0001,
+          "actual_label": "flat",
+          "predicted": "flat",
+          "hit": true,
+          "absolute_error": 0.00039788373408434764,
+          "coverage": true,
+          "brier": 0.5816,
+          "flat_hit": true,
+          "continuation_hit": true,
+          "quote": {
+            "ask": 58093.7,
+            "ask_qty": 1.851,
+            "bid": 58093.6,
+            "bid_qty": 8.372,
+            "event": 1796068232385,
+            "exchange_event": 1796068232385,
+            "received": 1796068232441,
+            "update_id": 12288467141836
+          }
+        },
+        "BTCUSDT/15": "PENDING",
+        "BTCUSDT/5": {
+          "actual": 0.001942270821082781,
+          "expected": -0.00045,
+          "actual_label": "up",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.002392270821082781,
+          "coverage": true,
+          "brier": 0.8018,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 58189.2,
+            "ask_qty": 1.357,
+            "bid": 58189.1,
+            "bid_qty": 8.671,
+            "event": 1796068472383,
+            "exchange_event": 1796068472383,
+            "received": 1796068472440,
+            "update_id": 12288495186080
+          }
+        },
+        "BTCUSDT/60": "PENDING",
+        "ETHUSDT/1": {
+          "actual": 0.00030809709988210976,
+          "expected": -0.00021,
+          "actual_label": "flat",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.0005180970998821098,
+          "coverage": true,
+          "brier": 0.6482,
+          "flat_hit": true,
+          "continuation_hit": true,
+          "quote": {
+            "ask": 1623.37,
+            "ask_qty": 55.226,
+            "bid": 1623.36,
+            "bid_qty": 31.019,
+            "event": 1796068232374,
+            "exchange_event": 1796068232375,
+            "received": 1796068232431,
+            "update_id": 12288467140942
+          }
+        },
+        "ETHUSDT/15": "PENDING",
+        "ETHUSDT/5": {
+          "actual": 0.0020026311492329363,
+          "expected": -0.00058,
+          "actual_label": "up",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.002582631149232936,
+          "coverage": true,
+          "brier": 0.8305999999999999,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1626.12,
+            "ask_qty": 166.407,
+            "bid": 1626.11,
+            "bid_qty": 1.405,
+            "event": 1796068472359,
+            "exchange_event": 1796068472359,
+            "received": 1796068472415,
+            "update_id": 12288495183946
+          }
+        },
+        "ETHUSDT/60": "PENDING"
+      },
+      "alternatives": {
+        "BTCUSDT LONG": {
+          "last_rejection": {
+            "at": 1796068211028,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "BTCUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796068211028,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT LONG": {
+          "last_rejection": {
+            "at": 1796068210973,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796068210973,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        }
+      },
+      "real_fills": []
+    },
+    {
+      "observed": 1796068234830,
+      "accepted": 1796068254082,
+      "arm": "B",
+      "action": "WAIT",
+      "forecasts": {
+        "BTCUSDT/1": {
+          "actual": 0.00032705812081013086,
+          "expected": 8e-05,
+          "actual_label": "flat",
+          "predicted": "flat",
+          "hit": true,
+          "absolute_error": 0.00024705812081013087,
+          "coverage": true,
+          "brier": 0.5246000000000001,
+          "flat_hit": true,
+          "continuation_hit": true,
+          "quote": {
+            "ask": 58112.7,
+            "ask_qty": 3.713,
+            "bid": 58112.6,
+            "bid_qty": 3.265,
+            "event": 1796068294841,
+            "exchange_event": 1796068294841,
+            "received": 1796068294897,
+            "update_id": 12288474152304
+          }
+        },
+        "BTCUSDT/15": "PENDING",
+        "BTCUSDT/5": {
+          "actual": 0.0006696084683954773,
+          "expected": -0.00012,
+          "actual_label": "up",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.0007896084683954773,
+          "coverage": true,
+          "brier": 0.6398,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 58132.6,
+            "ask_qty": 0.47,
+            "bid": 58132.5,
+            "bid_qty": 8.656,
+            "event": 1796068534830,
+            "exchange_event": 1796068534830,
+            "received": 1796068535291,
+            "update_id": 12288502482644
+          }
+        },
+        "BTCUSDT/60": "PENDING",
+        "ETHUSDT/1": {
+          "actual": 0.0011213559781522164,
+          "expected": 0.0001,
+          "actual_label": "up",
+          "predicted": "flat",
+          "hit": false,
+          "absolute_error": 0.0010213559781522164,
+          "coverage": true,
+          "brier": 0.6605999999999999,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1624.86,
+            "ask_qty": 71.579,
+            "bid": 1624.85,
+            "bid_qty": 27.667,
+            "event": 1796068294836,
+            "exchange_event": 1796068294836,
+            "received": 1796068294892,
+            "update_id": 12288474151971
+          }
+        },
+        "ETHUSDT/15": "PENDING",
+        "ETHUSDT/5": {
+          "actual": 0.001102872088402318,
+          "expected": -0.00032,
+          "actual_label": "up",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.001422872088402318,
+          "coverage": true,
+          "brier": 0.6695999999999999,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1624.83,
+            "ask_qty": 7.006,
+            "bid": 1624.82,
+            "bid_qty": 146.426,
+            "event": 1796068534832,
+            "exchange_event": 1796068534832,
+            "received": 1796068535290,
+            "update_id": 12288502483996
+          }
+        },
+        "ETHUSDT/60": "PENDING"
+      },
+      "alternatives": {
+        "BTCUSDT LONG": {
+          "last_rejection": {
+            "at": 1796068254137,
+            "reason": "quote chronology"
+          },
+          "status": "closed",
+          "fills": [
+            {
+              "action": "OPEN",
+              "fee": 0.05,
+              "price": 58088.01528,
+              "qty": 0.0017215255077656355,
+              "quote_event": 1796068254110,
+              "side": "LONG",
+              "slippage": 0.019996000799836874,
+              "spread": 8.60762753870292e-05,
+              "symbol": "BTCUSDT",
+              "time": 1796068254168
+            },
+            {
+              "action": "TIME",
+              "costs": 0.10004351558557847,
+              "entry_time": 1796068254168,
+              "fee": 0.050043515585578464,
+              "fees_total": 0.10004351558557847,
+              "funding": 0.0,
+              "gross": 0.08703117115693111,
+              "net": -0.013012344428647363,
+              "price": 58138.56996,
+              "qty": 0.0017215255077656355,
+              "quote_event": 1796068434110,
+              "slippage": 0.04001741131616528,
+              "spread": 0.00017215255078032127,
+              "symbol": "BTCUSDT",
+              "time": 1796068434168
+            }
+          ]
+        },
+        "BTCUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796068274065,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT LONG": {
+          "last_rejection": {
+            "at": 1796068273953,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796068267007,
+            "reason": "entry condition"
+          },
+          "status": "closed",
+          "fills": [
+            {
+              "action": "OPEN",
+              "fee": 0.05,
+              "price": 1623.515232,
+              "qty": 0.06159474086166135,
+              "quote_event": 1796068266273,
+              "side": "SHORT",
+              "slippage": 0.020004000800156897,
+              "spread": 0.00030797370430802663,
+              "symbol": "ETHUSDT",
+              "time": 1796068267022
+            },
+            {
+              "action": "INVALIDATED",
+              "costs": 0.1000828432018062,
+              "entry_time": 1796068267022,
+              "fee": 0.0500828432018062,
+              "fees_total": 0.1000828432018062,
+              "funding": 0.0,
+              "gross": -0.16568640361239284,
+              "net": -0.26576924681419906,
+              "price": 1626.2051760000002,
+              "qty": 0.06159474086166135,
+              "quote_event": 1796068373386,
+              "slippage": 0.04003313225459193,
+              "spread": 0.0006159474086230558,
+              "symbol": "ETHUSDT",
+              "time": 1796068373673
+            }
+          ]
+        }
+      },
+      "real_fills": []
+    },
+    {
+      "observed": 1796068638157,
+      "accepted": 1796068659653,
+      "arm": "B",
+      "action": "WAIT",
+      "forecasts": {
+        "BTCUSDT/1": {
+          "actual": -0.0003457032610482136,
+          "expected": 5e-05,
+          "actual_label": "flat",
+          "predicted": "flat",
+          "hit": true,
+          "absolute_error": 0.0003957032610482136,
+          "coverage": true,
+          "brier": 0.5226000000000001,
+          "flat_hit": true,
+          "continuation_hit": true,
+          "quote": {
+            "ask": 58122.3,
+            "ask_qty": 1.331,
+            "bid": 58122.2,
+            "bid_qty": 6.498,
+            "event": 1796068698187,
+            "exchange_event": 1796068698187,
+            "received": 1796068698269,
+            "update_id": 12288519256119
+          }
+        },
+        "BTCUSDT/15": "PENDING",
+        "BTCUSDT/5": "PENDING",
+        "BTCUSDT/60": "PENDING",
+        "ETHUSDT/1": {
+          "actual": -0.00033850424207371166,
+          "expected": -0.00012,
+          "actual_label": "flat",
+          "predicted": "flat",
+          "hit": true,
+          "absolute_error": 0.00021850424207371167,
+          "coverage": true,
+          "brier": 0.5798,
+          "flat_hit": true,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1624.25,
+            "ask_qty": 97.384,
+            "bid": 1624.24,
+            "bid_qty": 71.359,
+            "event": 1796068698181,
+            "exchange_event": 1796068698181,
+            "received": 1796068698269,
+            "update_id": 12288519255741
+          }
+        },
+        "ETHUSDT/15": "PENDING",
+        "ETHUSDT/5": "PENDING",
+        "ETHUSDT/60": "PENDING"
+      },
+      "alternatives": {
+        "BTCUSDT LONG": {
+          "last_rejection": {
+            "at": 1796068679642,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "BTCUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796068679642,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT LONG": {
+          "last_rejection": {
+            "at": 1796068679569,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796068679569,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        }
+      },
+      "real_fills": []
+    }
+  ],
+  "prediction_metrics": {
+    "all": {
+      "n": 38,
+      "hit": 0.47368421052631576,
+      "absolute_error": 0.0009013004562729581,
+      "coverage": 1,
+      "brier": 0.6100157894736842,
+      "flat_hit": 0.3684210526315789,
+      "continuation_hit": 0.2631578947368421
+    },
+    "BTCUSDT": {
+      "n": 19,
+      "hit": 0.5263157894736842,
+      "absolute_error": 0.0007206196815254511,
+      "coverage": 1,
+      "brier": 0.602621052631579,
+      "flat_hit": 0.47368421052631576,
+      "continuation_hit": 0.42105263157894735
+    },
+    "1": {
+      "n": 18,
+      "hit": 0.4444444444444444,
+      "absolute_error": 0.00043255010288058634,
+      "coverage": 1,
+      "brier": 0.6199666666666667,
+      "flat_hit": 0.7222222222222222,
+      "continuation_hit": 0.3333333333333333
+    },
+    "15": {
+      "n": 4,
+      "hit": 1,
+      "absolute_error": 0.0007810665621606376,
+      "coverage": 1,
+      "brier": 0.40135000000000004,
+      "flat_hit": 0,
+      "continuation_hit": 0.25
+    },
+    "5": {
+      "n": 16,
+      "hit": 0.375,
+      "absolute_error": 0.0014587030773674564,
+      "coverage": 1,
+      "brier": 0.6509874999999999,
+      "flat_hit": 0.0625,
+      "continuation_hit": 0.1875
+    },
+    "ETHUSDT": {
+      "n": 19,
+      "hit": 0.42105263157894735,
+      "absolute_error": 0.001081981231020465,
+      "coverage": 1,
+      "brier": 0.6174105263157894,
+      "flat_hit": 0.2631578947368421,
+      "continuation_hit": 0.10526315789473684
+    }
+  },
+  "books": {
+    "A": {
+      "cash": 1000,
+      "fills": [],
+      "positions": {}
+    },
+    "B": {
+      "cash": 1000,
+      "fills": [],
+      "positions": {}
+    }
+  },
+  "alternative_metrics": {
+    "n": 13,
+    "positive": 0,
+    "net_mae": 0.09814307387267793,
+    "profit_brier": 0.11543076923076923
+  },
+  "trading": {
+    "A": {
+      "long": 0,
+      "short": 0,
+      "entries": 0,
+      "exits": 0,
+      "gross_after_spread_slippage": 0,
+      "gross_from_mid": 0,
+      "fees": 0,
+      "spread": 0,
+      "slippage": 0,
+      "funding": 0,
+      "net_vs_cash": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "realized_drawdown": 0.0,
+      "double_costs": 0,
+      "without_best": 0,
+      "open_positions": 0
+    },
+    "B": {
+      "long": 0,
+      "short": 0,
+      "entries": 0,
+      "exits": 0,
+      "gross_after_spread_slippage": 0,
+      "gross_from_mid": 0,
+      "fees": 0,
+      "spread": 0,
+      "slippage": 0,
+      "funding": 0,
+      "net_vs_cash": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "realized_drawdown": 0.0,
+      "double_costs": 0,
+      "without_best": 0,
+      "open_positions": 0
+    }
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "response": {
+    "analysis_end": 1796068659412,
+    "analysis_start": 1796068640560,
+    "decision": {
+      "action": "WAIT",
+      "alternatives": {
+        "BTCUSDT LONG": {
+          "downside": 0.49,
+          "expected_net": -0.09,
+          "lower_net": -0.49,
+          "p_profit": 0.36,
+          "plan": {
+            "entry": 58139,
+            "entry_ms": 20000,
+            "hold_ms": 180000,
+            "invalidate": 58057,
+            "notional": 100,
+            "side": "LONG",
+            "stop": 57980,
+            "symbol": "BTCUSDT",
+            "target": 58378
+          },
+          "upper_net": 0.45
+        },
+        "BTCUSDT SHORT": {
+          "downside": 0.49,
+          "expected_net": -0.055,
+          "lower_net": -0.49,
+          "p_profit": 0.43,
+          "plan": {
+            "entry": 58161,
+            "entry_ms": 20000,
+            "hold_ms": 180000,
+            "invalidate": 58250,
+            "notional": 100,
+            "side": "SHORT",
+            "stop": 58307,
+            "symbol": "BTCUSDT",
+            "target": 57905
+          },
+          "upper_net": 0.47
+        },
+        "ETHUSDT LONG": {
+          "downside": 0.49,
+          "expected_net": -0.12,
+          "lower_net": -0.49,
+          "p_profit": 0.34,
+          "plan": {
+            "entry": 1624.77,
+            "entry_ms": 20000,
+            "hold_ms": 180000,
+            "invalidate": 1622.84,
+            "notional": 100,
+            "side": "LONG",
+            "stop": 1620.7,
+            "symbol": "ETHUSDT",
+            "target": 1631.65
+          },
+          "upper_net": 0.44
+        },
+        "ETHUSDT SHORT": {
+          "downside": 0.49,
+          "expected_net": -0.05,
+          "lower_net": -0.49,
+          "p_profit": 0.44,
+          "plan": {
+            "entry": 1625.13,
+            "entry_ms": 20000,
+            "hold_ms": 180000,
+            "invalidate": 1627.21,
+            "notional": 100,
+            "side": "SHORT",
+            "stop": 1629.26,
+            "symbol": "ETHUSDT",
+            "target": 1619.34
+          },
+          "upper_net": 0.48
+        }
+      },
+      "evidence": [
+        "Five-minute returns +0.081% BTC and +0.046% ETH, buy shares 54.5% and 56.1%.",
+        "Both 31-minute returns near \u22120.10%. Current ETH stream buy share around 46% contradicts assuming the five-minute move persists immediately."
+      ],
+      "falsification": "Joint breaks above BTC 58189 and ETH 1626.50 invalidate the local rejection; loss of 58111 and 1623.13 challenges bounce continuation.",
+      "forecasts": {
+        "BTCUSDT/1": {
+          "confirmation": "above 58189",
+          "down": 0.28,
+          "expected": 5e-05,
+          "flat": 0.41,
+          "invalidation": "below 58111",
+          "lower": -0.0016,
+          "up": 0.31,
+          "upper": 0.0018,
+          "volatility": 0.0009
+        },
+        "BTCUSDT/15": {
+          "confirmation": "below 58072",
+          "down": 0.48,
+          "expected": -0.00065,
+          "flat": 0.21,
+          "invalidation": "above 58225",
+          "lower": -0.0070999999999999995,
+          "up": 0.31,
+          "upper": 0.0059,
+          "volatility": 0.0036
+        },
+        "BTCUSDT/5": {
+          "confirmation": "below 58111 for bear",
+          "down": 0.37,
+          "expected": -5e-05,
+          "flat": 0.27,
+          "invalidation": "above 58225 for bear",
+          "lower": -0.0040999999999999995,
+          "up": 0.36,
+          "upper": 0.0040999999999999995,
+          "volatility": 0.0022
+        },
+        "BTCUSDT/60": {
+          "confirmation": "below 58020",
+          "down": 0.51,
+          "expected": -0.00111,
+          "flat": 0.16,
+          "invalidation": "above 58409",
+          "lower": -0.0134,
+          "up": 0.33,
+          "upper": 0.011000000000000001,
+          "volatility": 0.0069
+        },
+        "ETHUSDT/1": {
+          "confirmation": "below 1624.3 for bear",
+          "down": 0.35,
+          "expected": -0.00012,
+          "flat": 0.38,
+          "invalidation": "above 1626.50 for bear",
+          "lower": -0.0019,
+          "up": 0.27,
+          "upper": 0.0018,
+          "volatility": 0.0011
+        },
+        "ETHUSDT/15": {
+          "confirmation": "below 1621.36",
+          "down": 0.49,
+          "expected": -0.0008,
+          "flat": 0.19,
+          "invalidation": "above 1629.24",
+          "lower": -0.0079,
+          "up": 0.32,
+          "upper": 0.0062,
+          "volatility": 0.0040999999999999995
+        },
+        "ETHUSDT/5": {
+          "confirmation": "below 1623.13",
+          "down": 0.43,
+          "expected": -0.00034,
+          "flat": 0.25,
+          "invalidation": "above 1626.50",
+          "lower": -0.0046,
+          "up": 0.32,
+          "upper": 0.0042,
+          "volatility": 0.0024
+        },
+        "ETHUSDT/60": {
+          "confirmation": "below 1618.50",
+          "down": 0.51,
+          "expected": -0.00122,
+          "flat": 0.15,
+          "invalidation": "above 1633.55",
+          "lower": -0.0147,
+          "up": 0.34,
+          "upper": 0.0123,
+          "volatility": 0.0076
+        }
+      },
+      "hypotheses": [
+        "Taker-supported five-minute recovery retests the highs",
+        "A local rejection continues inside the still-negative 31-minute trend"
+      ],
+      "observation": "Both contracts rebounded over five minutes, but the latest quotes eased off their local peaks and current ETH flow skewed to sells.",
+      "rationale": "Recent support and resistance define a band roughly comparable with entry and exit costs. Neither side has enough evidence of extension beyond the band in a three-minute hold.",
+      "uncertainty": "The higher-frequency reversal is recent, and BTC remains firmer than ETH."
+    },
+    "model": "OpenAI Codex interactive session (exact deployment ID unavailable)",
+    "request_sha256": "ce992c2ddbc22d9376c8d0b23bef4b9243d8bbb3b8dfaf4dc4430f3870e479cc",
+    "studies": [
+      {
+        "correlation": 0.9409770444296914,
+        "data": {
+          "BTCUSDT": {
+            "bars": 5,
+            "buy_share": 0.545118168437983,
+            "cumulative": 0.0008105150125964389,
+            "volatility": 0.0005752234109432862
+          },
+          "ETHUSDT": {
+            "bars": 5,
+            "buy_share": 0.5610537755296643,
+            "cumulative": 0.00045558086560376745,
+            "volatility": 0.0007506632218699144
+          }
+        },
+        "limitation": "Descriptive past bars. Small, serially dependent sample.",
+        "paired_bars": 5,
+        "question": "Did the ETH-led rebound obtain confirmation from BTC and current volume?"
+      },
+      {
+        "correlation": 0.8970750880434064,
+        "data": {
+          "BTCUSDT": {
+            "bars": 31,
+            "buy_share": 0.4475239503015148,
+            "cumulative": -0.0009825561920796752,
+            "volatility": 0.0007431528705576014
+          },
+          "ETHUSDT": {
+            "bars": 31,
+            "buy_share": 0.4664934776982773,
+            "cumulative": -0.001045034854985928,
+            "volatility": 0.0008764922806607382
+          }
+        },
+        "limitation": "Descriptive past bars. Small, serially dependent sample.",
+        "paired_bars": 31,
+        "question": "Can the recent impulse overturn the broader trend evidence?"
+      }
+    ]
+  },
+  "context_sha256": "ce992c2ddbc22d9376c8d0b23bef4b9243d8bbb3b8dfaf4dc4430f3870e479cc",
+  "decision_sha256": "caf8a1c48822407d2242ce93a0db6eade4b6a7a0fdadd56d9157609d2d203cc1",
+  "instruments": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "memory_cases": 0,
+  "accepted_at": 1796068659653,
+  "earliest_fill": 1796068659654
+}

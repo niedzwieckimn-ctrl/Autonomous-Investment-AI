@@ -26,3 +26,7 @@ trades. It stores exchange and receive times and disconnects. PAPER settlement
 consumes recorded quote frames, at most one per symbol per local millisecond.
 This is buffered replay, so the fill clock is the quote availability clock;
 ledger processing time is separate. Candle context is obtained from public REST.
+
+Pilot execution notes are recorded in evidence/33b/REPORT.md, including the
+one timestamp-cadence deviation and the expired ninth submission. Retain the
+rejected response as an attempted analysis without a scored decision.

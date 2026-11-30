@@ -19,6 +19,9 @@ def export(ledger, arm, feed=None):
         raise ValueError("finish collecting the active pilot before exporting a new observation")
     snapshot = observe()
     if feed is not None:
+        previous = max((c["observed"] for c in state["cases"].values()), default=0)
+        if snapshot["available"] < previous + 60_000:
+            raise ValueError("pilot decision cadence is one minute or slower")
         from continuous import before, pump
         quotes, flow = before(feed, snapshot["available"]-500)
         if set(quotes) != set(SYMBOLS) or any(

@@ -77,3 +77,33 @@ window. A forecast whose observation window ends before acceptance is missing.
 Collect without overlapping writers. Collection can be restarted from the
 last checkpoint; a gap leaves missed quote windows missing. Single-arm bridge
 pilots do not establish A/B isolation or a memory advantage.
+
+## Stage 33B continuous capture
+
+Install `python -m pip install -r requirements-33b.txt` in your local
+environment. Run capture as a separate process:
+
+```sh
+python continuous.py capture --feed feed.sqlite --seconds 3950
+```
+
+With a fresh pilot ledger and capture running, export the bridge context
+with `python bridge.py export --db pilot.sqlite --feed feed.sqlite --file context.json --arm B`.
+Use the sealed study and submit commands above. The continuous pilot additionally
+requires `observation` and `falsification` in the decision JSON, at least two
+hypotheses and the 100 USDT plan bounds in PROTOCOL-33B.md. Wait until the scheduled
+next decision before exporting the next context. The capture process stays
+independent throughout. Use one process at a time for ledger writes.
+
+```sh
+python continuous.py pump --ledger pilot.sqlite --feed feed.sqlite
+python diagnostics.py pilot.sqlite
+python backup33b.py pilot.sqlite feed.sqlite backup
+(cd backup && sha256sum -c SHA256SUMS)
+```
+
+The PAPER pump uses recorded receive times and records its separate ledger
+processing time. Re-running it resumes after the verified quote cursor. The
+collector records connection losses and both exchange and local timestamps.
+The aggregate trade subscription reports exchange-aggregated events rather than
+individual trades. Marketable fills at public best levels are a simulation.

@@ -1,0 +1,238 @@
+{
+  "response": {
+    "analysis_end": 1796067951045,
+    "analysis_start": 1796067923465,
+    "decision": {
+      "action": "WAIT",
+      "alternatives": {
+        "BTCUSDT LONG": {
+          "downside": 0.48,
+          "expected_net": -0.13,
+          "lower_net": -0.48,
+          "p_profit": 0.3,
+          "plan": {
+            "entry": 58108,
+            "entry_ms": 20000,
+            "hold_ms": 180000,
+            "invalidate": 58060,
+            "notional": 100,
+            "side": "LONG",
+            "stop": 57998,
+            "symbol": "BTCUSDT",
+            "target": 58375
+          },
+          "upper_net": 0.37
+        },
+        "BTCUSDT SHORT": {
+          "downside": 0.47,
+          "expected_net": -0.03,
+          "lower_net": -0.47,
+          "p_profit": 0.46,
+          "plan": {
+            "entry": 58150,
+            "entry_ms": 20000,
+            "hold_ms": 180000,
+            "invalidate": 58247,
+            "notional": 100,
+            "side": "SHORT",
+            "stop": 58312,
+            "symbol": "BTCUSDT",
+            "target": 57938
+          },
+          "upper_net": 0.5
+        },
+        "ETHUSDT LONG": {
+          "downside": 0.53,
+          "expected_net": -0.18,
+          "lower_net": -0.53,
+          "p_profit": 0.29,
+          "plan": {
+            "entry": 1624.93,
+            "entry_ms": 20000,
+            "hold_ms": 180000,
+            "invalidate": 1622.65,
+            "notional": 100,
+            "side": "LONG",
+            "stop": 1620.95,
+            "symbol": "ETHUSDT",
+            "target": 1631.4
+          },
+          "upper_net": 0.39
+        },
+        "ETHUSDT SHORT": {
+          "downside": 0.49,
+          "expected_net": -0.04,
+          "lower_net": -0.49,
+          "p_profit": 0.45,
+          "plan": {
+            "entry": 1625.4,
+            "entry_ms": 20000,
+            "hold_ms": 180000,
+            "invalidate": 1627.95,
+            "notional": 100,
+            "side": "SHORT",
+            "stop": 1629.85,
+            "symbol": "ETHUSDT",
+            "target": 1619.15
+          },
+          "upper_net": 0.46
+        }
+      },
+      "evidence": [
+        "Over eight minutes taker buy shares were 39.1% and 42.0%, while BTC remained +0.069% and ETH near flat. That is counterevidence to immediately extrapolating sell flow.",
+        "The 35-minute paired sample fell 0.2388% and 0.1646%; the synchronized wider decline and recent lower closes make short-term bounce continuation fragile."
+      ],
+      "falsification": "A BTC reclaim above 58179 and ETH above 1626.77 with normalized sell pressure argues against a further selloff. Falling below 58075 and 1623.11 favors continuation.",
+      "forecasts": {
+        "BTCUSDT/1": {
+          "confirmation": "below 58115 for bear",
+          "down": 0.35,
+          "expected": -8.999999999999999e-05,
+          "flat": 0.38,
+          "invalidation": "above 58179 for bear",
+          "lower": -0.0018,
+          "up": 0.27,
+          "upper": 0.0017000000000000001,
+          "volatility": 0.0009
+        },
+        "BTCUSDT/15": {
+          "confirmation": "below 58020",
+          "down": 0.51,
+          "expected": -0.0009299999999999999,
+          "flat": 0.19,
+          "invalidation": "above 58318",
+          "lower": -0.0070999999999999995,
+          "up": 0.3,
+          "upper": 0.0055000000000000005,
+          "volatility": 0.0034999999999999996
+        },
+        "BTCUSDT/5": {
+          "confirmation": "below 58075",
+          "down": 0.47,
+          "expected": -0.00046,
+          "flat": 0.25,
+          "invalidation": "above 58260",
+          "lower": -0.0044,
+          "up": 0.28,
+          "upper": 0.0034000000000000002,
+          "volatility": 0.0021
+        },
+        "BTCUSDT/60": {
+          "confirmation": "below 58020",
+          "down": 0.53,
+          "expected": -0.00145,
+          "flat": 0.14,
+          "invalidation": "above 58537",
+          "lower": -0.0134,
+          "up": 0.33,
+          "upper": 0.0108,
+          "volatility": 0.0069
+        },
+        "ETHUSDT/1": {
+          "confirmation": "below 1625.02 for bear",
+          "down": 0.38,
+          "expected": -0.00014000000000000001,
+          "flat": 0.38,
+          "invalidation": "above 1626.77 for bear",
+          "lower": -0.0022,
+          "up": 0.24,
+          "upper": 0.0018,
+          "volatility": 0.0011
+        },
+        "ETHUSDT/15": {
+          "confirmation": "below 1622.51",
+          "down": 0.51,
+          "expected": -0.0010299999999999999,
+          "flat": 0.18,
+          "invalidation": "above 1629.61",
+          "lower": -0.008199999999999999,
+          "up": 0.31,
+          "upper": 0.0060999999999999995,
+          "volatility": 0.0040999999999999995
+        },
+        "ETHUSDT/5": {
+          "confirmation": "below 1623.11",
+          "down": 0.49,
+          "expected": -0.00062,
+          "flat": 0.25,
+          "invalidation": "above 1628.10",
+          "lower": -0.0048,
+          "up": 0.26,
+          "upper": 0.0036,
+          "volatility": 0.0024
+        },
+        "ETHUSDT/60": {
+          "confirmation": "below 1621.36",
+          "down": 0.52,
+          "expected": -0.00134,
+          "flat": 0.14,
+          "invalidation": "above 1633.55",
+          "lower": -0.0147,
+          "up": 0.34,
+          "upper": 0.012199999999999999,
+          "volatility": 0.0076
+        }
+      },
+      "hypotheses": [
+        "Sell flow eventually pushes both contracts below the bounce base",
+        "Sellers are absorbed and price stays above early lows or reclaims the impulse high"
+      ],
+      "observation": "Bounce is drifting lower but recent aggressive sellers have not regained the pre-bounce lows.",
+      "rationale": "The near support and lower volatility imply a meaningful risk of timing out before a 14 bps plus spread hurdle. Neither a chase short nor an absorption long has a positive enough net forecast.",
+      "uncertainty": "The bid may be real absorption; observed volume does not establish hidden depth or order persistence."
+    },
+    "model": "OpenAI Codex interactive session (exact deployment ID unavailable)",
+    "request_sha256": "aa3df10718bf5a72674aaec5c005b807ecfe08df7a71ce743b9e2125024fa8bc",
+    "studies": [
+      {
+        "correlation": 0.8788363724097635,
+        "data": {
+          "BTCUSDT": {
+            "bars": 8,
+            "buy_share": 0.39126096656224857,
+            "cumulative": 0.0006904781173536292,
+            "volatility": 0.0007703582520071074
+          },
+          "ETHUSDT": {
+            "bars": 8,
+            "buy_share": 0.42006253673246846,
+            "cumulative": 9.847002203282219e-05,
+            "volatility": 0.0009788594989070091
+          }
+        },
+        "limitation": "Descriptive past bars. Small, serially dependent sample.",
+        "paired_bars": 8,
+        "question": "Has seller aggression translated into a lower price range or been absorbed?"
+      },
+      {
+        "correlation": 0.9305766696269961,
+        "data": {
+          "BTCUSDT": {
+            "bars": 35,
+            "buy_share": 0.42890876595190497,
+            "cumulative": -0.002387781971988883,
+            "volatility": 0.0008546812392189661
+          },
+          "ETHUSDT": {
+            "bars": 35,
+            "buy_share": 0.4640513635307517,
+            "cumulative": -0.0016464950543713488,
+            "volatility": 0.0009598923363005112
+          }
+        },
+        "limitation": "Descriptive past bars. Small, serially dependent sample.",
+        "paired_bars": 35,
+        "question": "Does the wider paired history confirm directional continuation?"
+      }
+    ]
+  },
+  "context_sha256": "aa3df10718bf5a72674aaec5c005b807ecfe08df7a71ce743b9e2125024fa8bc",
+  "decision_sha256": "dd20e4b530b2b4c590ba88ee1f1513d3c964616c9d83c77f289f25538b15e3f3",
+  "instruments": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "memory_cases": 0,
+  "accepted_at": 1796067951070,
+  "earliest_fill": 1796067951071
+}

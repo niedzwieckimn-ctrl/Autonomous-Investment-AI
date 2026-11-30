@@ -1,0 +1,794 @@
+[
+  {
+    "index": 1,
+    "attempt": 1,
+    "T0": 1796067800788,
+    "T1": 1796067830719,
+    "analysis_start": 1796067800843,
+    "accepted": 1796067830722,
+    "T2": 1796067830723,
+    "first_received": {
+      "BTCUSDT": {
+        "received": 1796067830723,
+        "quote": {
+          "event": 1796067830666,
+          "exchange_event": 1796067830667,
+          "received": 1796067830723,
+          "update_id": 12288420904862,
+          "bid": 58132.0,
+          "ask": 58132.1,
+          "bid_qty": 7.77,
+          "ask_qty": 8.544
+        }
+      },
+      "ETHUSDT": {
+        "received": 1796067830723,
+        "quote": {
+          "event": 1796067830666,
+          "exchange_event": 1796067830666,
+          "received": 1796067830723,
+          "update_id": 12288420904800,
+          "bid": 1625.39,
+          "ask": 1625.4,
+          "bid_qty": 106.918,
+          "ask_qty": 3.744
+        }
+      }
+    },
+    "drift": {
+      "BTCUSDT": -0.0006601289830144852,
+      "ETHUSDT": -0.0005441867329118999
+    },
+    "capture": {
+      "start": 1796067800843,
+      "end": 1796067830719,
+      "counts": [
+        [
+          "quote",
+          "BTCUSDT",
+          17646,
+          1796067800852,
+          1796067830706
+        ],
+        [
+          "quote",
+          "ETHUSDT",
+          15322,
+          1796067800858,
+          1796067830718
+        ],
+        [
+          "trade",
+          "BTCUSDT",
+          591,
+          1796067800926,
+          1796067830644
+        ],
+        [
+          "trade",
+          "ETHUSDT",
+          388,
+          1796067800913,
+          1796067829975
+        ]
+      ],
+      "quotes": {
+        "BTCUSDT": {
+          "count": 17646,
+          "fresh": 17646,
+          "max_gap_ms": 136
+        },
+        "ETHUSDT": {
+          "count": 15322,
+          "fresh": 15322,
+          "max_gap_ms": 163
+        }
+      }
+    },
+    "decision_sha256": "2715daeb90dfb1f8b96aa7262a0c161ec131c0b047c9dd5e8835e36b4f41f0df"
+  },
+  {
+    "index": 2,
+    "attempt": 2,
+    "T0": 1796067860568,
+    "T1": 1796067879268,
+    "analysis_start": 1796067861189,
+    "accepted": 1796067879279,
+    "T2": 1796067879280,
+    "first_received": {
+      "BTCUSDT": {
+        "received": 1796067879282,
+        "quote": {
+          "event": 1796067879226,
+          "exchange_event": 1796067879226,
+          "received": 1796067879282,
+          "update_id": 12288425722647,
+          "bid": 58147.8,
+          "ask": 58147.9,
+          "bid_qty": 5.563,
+          "ask_qty": 1.421
+        }
+      },
+      "ETHUSDT": {
+        "received": 1796067879286,
+        "quote": {
+          "event": 1796067879230,
+          "exchange_event": 1796067879231,
+          "received": 1796067879286,
+          "update_id": 12288425722993,
+          "bid": 1625.84,
+          "ask": 1625.85,
+          "bid_qty": 30.455,
+          "ask_qty": 131.106
+        }
+      }
+    },
+    "drift": {
+      "BTCUSDT": -1.719751083095744e-06,
+      "ETHUSDT": -0.00017833697694247252
+    },
+    "capture": {
+      "start": 1796067861189,
+      "end": 1796067879268,
+      "counts": [
+        [
+          "quote",
+          "BTCUSDT",
+          7093,
+          1796067861274,
+          1796067879267
+        ],
+        [
+          "quote",
+          "ETHUSDT",
+          5561,
+          1796067861274,
+          1796067879257
+        ],
+        [
+          "trade",
+          "BTCUSDT",
+          293,
+          1796067861206,
+          1796067879165
+        ],
+        [
+          "trade",
+          "ETHUSDT",
+          123,
+          1796067861216,
+          1796067878948
+        ]
+      ],
+      "quotes": {
+        "BTCUSDT": {
+          "count": 7093,
+          "fresh": 7093,
+          "max_gap_ms": 195
+        },
+        "ETHUSDT": {
+          "count": 5561,
+          "fresh": 5561,
+          "max_gap_ms": 384
+        }
+      }
+    },
+    "decision_sha256": "b1e61b2fc48da6875c44147f9950df7d163c1d201010510c203ba984f4abf72c"
+  },
+  {
+    "index": 3,
+    "attempt": 3,
+    "T0": 1796067922785,
+    "T1": 1796067951045,
+    "analysis_start": 1796067923465,
+    "accepted": 1796067951070,
+    "T2": 1796067951071,
+    "first_received": {
+      "BTCUSDT": {
+        "received": 1796067951071,
+        "quote": {
+          "event": 1796067951015,
+          "exchange_event": 1796067951015,
+          "received": 1796067951071,
+          "update_id": 12288434001847,
+          "bid": 58114.7,
+          "ask": 58114.8,
+          "bid_qty": 2.805,
+          "ask_qty": 5.416
+        }
+      },
+      "ETHUSDT": {
+        "received": 1796067951087,
+        "quote": {
+          "event": 1796067951032,
+          "exchange_event": 1796067951032,
+          "received": 1796067951087,
+          "update_id": 12288434002706,
+          "bid": 1623.61,
+          "ask": 1623.62,
+          "bid_qty": 46.864,
+          "ask_qty": 83.984
+        }
+      }
+    },
+    "drift": {
+      "BTCUSDT": -0.00021332544258567676,
+      "ETHUSDT": -0.0009414544548334014
+    },
+    "capture": {
+      "start": 1796067923465,
+      "end": 1796067951045,
+      "counts": [
+        [
+          "quote",
+          "BTCUSDT",
+          14484,
+          1796067923484,
+          1796067951028
+        ],
+        [
+          "quote",
+          "ETHUSDT",
+          13013,
+          1796067923511,
+          1796067951026
+        ],
+        [
+          "trade",
+          "BTCUSDT",
+          324,
+          1796067923506,
+          1796067950951
+        ],
+        [
+          "trade",
+          "ETHUSDT",
+          473,
+          1796067923656,
+          1796067950588
+        ]
+      ],
+      "quotes": {
+        "BTCUSDT": {
+          "count": 14484,
+          "fresh": 14484,
+          "max_gap_ms": 158
+        },
+        "ETHUSDT": {
+          "count": 13013,
+          "fresh": 13013,
+          "max_gap_ms": 319
+        }
+      }
+    },
+    "decision_sha256": "dd20e4b530b2b4c590ba88ee1f1513d3c964616c9d83c77f289f25538b15e3f3"
+  },
+  {
+    "index": 4,
+    "attempt": 4,
+    "T0": 1796067985039,
+    "T1": 1796068004405,
+    "analysis_start": 1796067985821,
+    "accepted": 1796068004450,
+    "T2": 1796068004451,
+    "first_received": {
+      "BTCUSDT": {
+        "received": 1796068004453,
+        "quote": {
+          "event": 1796068004396,
+          "exchange_event": 1796068004396,
+          "received": 1796068004453,
+          "update_id": 12288440876179,
+          "bid": 58050.9,
+          "ask": 58051.0,
+          "bid_qty": 3.217,
+          "ask_qty": 3.662
+        }
+      },
+      "ETHUSDT": {
+        "received": 1796068004505,
+        "quote": {
+          "event": 1796068004438,
+          "exchange_event": 1796068004439,
+          "received": 1796068004505,
+          "update_id": 12288440879644,
+          "bid": 1622.1,
+          "ask": 1622.11,
+          "bid_qty": 8.886,
+          "ask_qty": 112.196
+        }
+      }
+    },
+    "drift": {
+      "BTCUSDT": -0.0005234038120671691,
+      "ETHUSDT": -0.0003820733642483365
+    },
+    "capture": {
+      "start": 1796067985821,
+      "end": 1796068004405,
+      "counts": [
+        [
+          "quote",
+          "BTCUSDT",
+          13887,
+          1796067985823,
+          1796068004404
+        ],
+        [
+          "quote",
+          "ETHUSDT",
+          9683,
+          1796067985821,
+          1796068004392
+        ],
+        [
+          "trade",
+          "BTCUSDT",
+          423,
+          1796067985834,
+          1796068004404
+        ],
+        [
+          "trade",
+          "ETHUSDT",
+          219,
+          1796067985865,
+          1796068004295
+        ]
+      ],
+      "quotes": {
+        "BTCUSDT": {
+          "count": 13887,
+          "fresh": 13887,
+          "max_gap_ms": 156
+        },
+        "ETHUSDT": {
+          "count": 9683,
+          "fresh": 9683,
+          "max_gap_ms": 232
+        }
+      }
+    },
+    "decision_sha256": "d254bcf3591daf1576e785b84eaefd370508333ffbaa97f0efcec5d1da32b9f7"
+  },
+  {
+    "index": 5,
+    "attempt": 5,
+    "T0": 1796068047586,
+    "T1": 1796068066047,
+    "analysis_start": 1796068048378,
+    "accepted": 1796068066111,
+    "T2": 1796068066112,
+    "first_received": {
+      "BTCUSDT": {
+        "received": 1796068066112,
+        "quote": {
+          "event": 1796068065400,
+          "exchange_event": 1796068065400,
+          "received": 1796068066112,
+          "update_id": 12288448102311,
+          "bid": 58051.1,
+          "ask": 58051.2,
+          "bid_qty": 3.267,
+          "ask_qty": 2.839
+        }
+      },
+      "ETHUSDT": {
+        "received": 1796068066112,
+        "quote": {
+          "event": 1796068065400,
+          "exchange_event": 1796068065400,
+          "received": 1796068066112,
+          "update_id": 12288448102536,
+          "bid": 1622.12,
+          "ask": 1622.13,
+          "bid_qty": 0.026,
+          "ask_qty": 71.724
+        }
+      }
+    },
+    "drift": {
+      "BTCUSDT": -0.00030997526225196026,
+      "ETHUSDT": -0.0005914626069327689
+    },
+    "capture": {
+      "start": 1796068048378,
+      "end": 1796068066047,
+      "counts": [
+        [
+          "quote",
+          "BTCUSDT",
+          10384,
+          1796068048420,
+          1796068066038
+        ],
+        [
+          "quote",
+          "ETHUSDT",
+          8815,
+          1796068048384,
+          1796068066038
+        ],
+        [
+          "trade",
+          "BTCUSDT",
+          345,
+          1796068048387,
+          1796068065890
+        ],
+        [
+          "trade",
+          "ETHUSDT",
+          205,
+          1796068048716,
+          1796068066028
+        ]
+      ],
+      "quotes": {
+        "BTCUSDT": {
+          "count": 10384,
+          "fresh": 10384,
+          "max_gap_ms": 201
+        },
+        "ETHUSDT": {
+          "count": 8815,
+          "fresh": 8815,
+          "max_gap_ms": 201
+        }
+      }
+    },
+    "decision_sha256": "4f262a65d886e3be0edacc24eb074b77d57ed4f79d74510109b6a5f67bfd45f0"
+  },
+  {
+    "index": 6,
+    "attempt": 6,
+    "T0": 1796068109820,
+    "T1": 1796068128800,
+    "analysis_start": 1796068110586,
+    "accepted": 1796068128881,
+    "T2": 1796068128882,
+    "first_received": {
+      "BTCUSDT": {
+        "received": 1796068128914,
+        "quote": {
+          "event": 1796068128856,
+          "exchange_event": 1796068128856,
+          "received": 1796068128914,
+          "update_id": 12288455685218,
+          "bid": 58099.2,
+          "ask": 58099.3,
+          "bid_qty": 3.934,
+          "ask_qty": 2.886
+        }
+      },
+      "ETHUSDT": {
+        "received": 1796068128888,
+        "quote": {
+          "event": 1796068128829,
+          "exchange_event": 1796068128829,
+          "received": 1796068128888,
+          "update_id": 12288455683929,
+          "bid": 1623.99,
+          "ask": 1624.0,
+          "bid_qty": 30.761,
+          "ask_qty": 73.765
+        }
+      }
+    },
+    "drift": {
+      "BTCUSDT": 0.0002720224091372625,
+      "ETHUSDT": 0.0002217247102949127
+    },
+    "capture": {
+      "start": 1796068110586,
+      "end": 1796068128800,
+      "counts": [
+        [
+          "quote",
+          "BTCUSDT",
+          9255,
+          1796068110620,
+          1796068128793
+        ],
+        [
+          "quote",
+          "ETHUSDT",
+          8775,
+          1796068110620,
+          1796068128781
+        ],
+        [
+          "trade",
+          "BTCUSDT",
+          221,
+          1796068110933,
+          1796068128680
+        ],
+        [
+          "trade",
+          "ETHUSDT",
+          183,
+          1796068110794,
+          1796068128479
+        ]
+      ],
+      "quotes": {
+        "BTCUSDT": {
+          "count": 9255,
+          "fresh": 9255,
+          "max_gap_ms": 151
+        },
+        "ETHUSDT": {
+          "count": 8775,
+          "fresh": 8775,
+          "max_gap_ms": 217
+        }
+      }
+    },
+    "decision_sha256": "0c630c27f9a6661c8793e658ef5b93dd3a7cb4fef740a727a4378f9deaac72c3"
+  },
+  {
+    "index": 7,
+    "attempt": 7,
+    "T0": 1796068172356,
+    "T1": 1796068190901,
+    "analysis_start": 1796068173208,
+    "accepted": 1796068191035,
+    "T2": 1796068191036,
+    "first_received": {
+      "BTCUSDT": {
+        "received": 1796068191092,
+        "quote": {
+          "event": 1796068191036,
+          "exchange_event": 1796068191036,
+          "received": 1796068191092,
+          "update_id": 12288462543747,
+          "bid": 58095.3,
+          "ask": 58095.4,
+          "bid_qty": 4.434,
+          "ask_qty": 2.189
+        }
+      },
+      "ETHUSDT": {
+        "received": 1796068191078,
+        "quote": {
+          "event": 1796068191022,
+          "exchange_event": 1796068191022,
+          "received": 1796068191078,
+          "update_id": 12288462542984,
+          "bid": 1623.19,
+          "ask": 1623.2,
+          "bid_qty": 19.902,
+          "ask_qty": 86.08
+        }
+      }
+    },
+    "drift": {
+      "BTCUSDT": 0.00032715554610440734,
+      "ETHUSDT": 0.00020334408592237452
+    },
+    "capture": {
+      "start": 1796068173208,
+      "end": 1796068190901,
+      "counts": [
+        [
+          "quote",
+          "BTCUSDT",
+          7247,
+          1796068173276,
+          1796068190836
+        ],
+        [
+          "quote",
+          "ETHUSDT",
+          5797,
+          1796068173212,
+          1796068190901
+        ],
+        [
+          "trade",
+          "BTCUSDT",
+          211,
+          1796068173335,
+          1796068190690
+        ],
+        [
+          "trade",
+          "ETHUSDT",
+          171,
+          1796068173236,
+          1796068190720
+        ]
+      ],
+      "quotes": {
+        "BTCUSDT": {
+          "count": 7247,
+          "fresh": 7247,
+          "max_gap_ms": 219
+        },
+        "ETHUSDT": {
+          "count": 5797,
+          "fresh": 5797,
+          "max_gap_ms": 188
+        }
+      }
+    },
+    "decision_sha256": "fd5942689bb351d6f4436a48404f662ee77298783c7499a63560799546cf1150"
+  },
+  {
+    "index": 8,
+    "attempt": 8,
+    "T0": 1796068234830,
+    "T1": 1796068253912,
+    "analysis_start": 1796068235803,
+    "accepted": 1796068254082,
+    "T2": 1796068254083,
+    "first_received": {
+      "BTCUSDT": {
+        "received": 1796068254083,
+        "quote": {
+          "event": 1796068254026,
+          "exchange_event": 1796068254027,
+          "received": 1796068254083,
+          "update_id": 12288469255426,
+          "bid": 58076.3,
+          "ask": 58076.4,
+          "bid_qty": 2.632,
+          "ask_qty": 3.921
+        }
+      },
+      "ETHUSDT": {
+        "received": 1796068254091,
+        "quote": {
+          "event": 1796068254035,
+          "exchange_event": 1796068254035,
+          "received": 1796068254091,
+          "update_id": 12288469256350,
+          "bid": 1622.88,
+          "ask": 1622.89,
+          "bid_qty": 106.352,
+          "ask_qty": 6.751
+        }
+      }
+    },
+    "drift": {
+      "BTCUSDT": -0.0002977950257900819,
+      "ETHUSDT": -9.241944874860408e-05
+    },
+    "capture": {
+      "start": 1796068235803,
+      "end": 1796068253912,
+      "counts": [
+        [
+          "quote",
+          "BTCUSDT",
+          8367,
+          1796068235810,
+          1796068253877
+        ],
+        [
+          "quote",
+          "ETHUSDT",
+          5146,
+          1796068235828,
+          1796068253850
+        ],
+        [
+          "trade",
+          "BTCUSDT",
+          294,
+          1796068236119,
+          1796068253616
+        ],
+        [
+          "trade",
+          "ETHUSDT",
+          148,
+          1796068235944,
+          1796068253742
+        ]
+      ],
+      "quotes": {
+        "BTCUSDT": {
+          "count": 8367,
+          "fresh": 8367,
+          "max_gap_ms": 230
+        },
+        "ETHUSDT": {
+          "count": 5146,
+          "fresh": 5146,
+          "max_gap_ms": 315
+        }
+      }
+    },
+    "decision_sha256": "77555d1d6355b81ea9f020a7bd4c313123bbfd25c94739d395157785b6c7cdbb"
+  },
+  {
+    "index": 9,
+    "attempt": 10,
+    "T0": 1796068638157,
+    "T1": 1796068659412,
+    "analysis_start": 1796068640560,
+    "accepted": 1796068659653,
+    "T2": 1796068659654,
+    "first_received": {
+      "BTCUSDT": {
+        "received": 1796068659700,
+        "quote": {
+          "event": 1796068659643,
+          "exchange_event": 1796068659644,
+          "received": 1796068659700,
+          "update_id": 12288515819341,
+          "bid": 58141.9,
+          "ask": 58142.0,
+          "bid_qty": 4.733,
+          "ask_qty": 1.933
+        }
+      },
+      "ETHUSDT": {
+        "received": 1796068659662,
+        "quote": {
+          "event": 1796068659605,
+          "exchange_event": 1796068659605,
+          "received": 1796068659662,
+          "update_id": 12288515816353,
+          "bid": 1624.56,
+          "ask": 1624.57,
+          "bid_qty": 27.213,
+          "ask_qty": 66.062
+        }
+      }
+    },
+    "drift": {
+      "BTCUSDT": -6.879666886727698e-06,
+      "ETHUSDT": -0.0001415563194125946
+    },
+    "capture": {
+      "start": 1796068640560,
+      "end": 1796068659412,
+      "counts": [
+        [
+          "quote",
+          "BTCUSDT",
+          6542,
+          1796068640610,
+          1796068659410
+        ],
+        [
+          "quote",
+          "ETHUSDT",
+          3359,
+          1796068640560,
+          1796068659412
+        ],
+        [
+          "trade",
+          "BTCUSDT",
+          172,
+          1796068641888,
+          1796068659270
+        ],
+        [
+          "trade",
+          "ETHUSDT",
+          74,
+          1796068640657,
+          1796068659196
+        ]
+      ],
+      "quotes": {
+        "BTCUSDT": {
+          "count": 6542,
+          "fresh": 6542,
+          "max_gap_ms": 350
+        },
+        "ETHUSDT": {
+          "count": 3359,
+          "fresh": 3359,
+          "max_gap_ms": 321
+        }
+      }
+    },
+    "decision_sha256": "caf8a1c48822407d2242ce93a0db6eade4b6a7a0fdadd56d9157609d2d203cc1"
+  }
+]

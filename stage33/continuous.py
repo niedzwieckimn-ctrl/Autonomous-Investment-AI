@@ -1,7 +1,7 @@
 """Independent public USDⓈ-M quote/trade capture and chronological PAPER replay."""
 import argparse
 import asyncio
-from collections import defaultdict
+from itertools import groupby
 import json
 from pathlib import Path
 import sqlite3
@@ -121,21 +121,22 @@ def pump(ledger, db, through):
             raise ValueError("unpaginated funding window")
         funding.extend(dict(event=r["fundingTime"], symbol=symbol, rate=float(r["fundingRate"]),
                             mark=float(r["markPrice"])) for r in entries)
-    grouped = defaultdict(dict)
-    for received, symbol, body in db.execute(
-            "SELECT received,symbol,body FROM events WHERE kind='quote' AND received>? AND received<=? ORDER BY received,id",
-            (start, through)):
-        # Select one quote per symbol per local millisecond.
-        grouped[received][symbol] = json.loads(body)
-    groups = sorted(grouped.items())
+    events = db.execute(
+        "SELECT received,symbol,body FROM events WHERE kind='quote' AND received>? AND received<=? ORDER BY received,id",
+        (start, through))
     funding.sort(key=lambda f: f["event"])
     index = 0
-    # The journal append timestamp reflects processing, while the cursor retains quote availability.
-    for at, quotes in groups:
+    # Process one receive timestamp atomically for both symbols.
+    for at, group in groupby(events, key=lambda row: row[0]):
+        quotes = {symbol: json.loads(body) for _, symbol, body in group}
         rows = []
         while index < len(funding) and funding[index]["event"] <= at:
             rows.append(funding[index])
             index += 1
+        for row in rows:
+            symbol = row["symbol"]
+            if symbol in quotes and quotes[symbol]["event"] < row["event"]:
+                del quotes[symbol]
         state = advance(None, state, at, quotes, rows)
     return mature(ledger, state, state["cursor"], journal_at=now())
 

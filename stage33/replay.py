@@ -129,9 +129,11 @@ def advance(ledger, state, at, quotes, funding_rows=(), *, journal_at=None):
                 target = case["observed"] + h * 60_000
                 key = f"{symbol}/{h}"
                 if key not in case["marks"] and max(target, frozen + 1) <= quote["event"] <= target+5000:
-                    if quote["event"] <= quote["received"] <= at and 0 < quote["bid"] <= quote["ask"]:
+                    if quote["event"] <= quote["received"] <= min(at, target+5000) and 0 < quote["bid"] <= quote["ask"]:
                         old = case["snapshot"]["markets"][symbol]["quote"]
                         case["marks"][key] = (quote["bid"]+quote["ask"])/(old["bid"]+old["ask"])-1
+                        if case.get("manual", {}).get("continuous"):
+                            case.setdefault("mark_quotes", {})[key] = quote
         for arm, info in case["arms"].items():
             if at <= frozen:
                 continue

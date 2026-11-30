@@ -1,0 +1,9 @@
+{
+  "status": "REJECTED",
+  "reason": "snapshot expired",
+  "snapshot_available": 1796068297732,
+  "analysis_end": 1796068635662,
+  "model_output_sha256": "1ca738bb79ba29e4c645055684f4ce01caea13e32d1278e7a141c07756538174",
+  "age_at_analysis_end_ms": 337930,
+  "max_age_ms": 240000
+}
