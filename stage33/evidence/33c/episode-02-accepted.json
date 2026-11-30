@@ -1,0 +1,8 @@
+{
+  "continuous": true,
+  "arm": "B",
+  "bridge_request": "ea37c05cd7a264634035e94afd0436bff0f0500cba059d83b90fefba66d3c305",
+  "decision_sha256": "aabc272d52f5850e7677ab657d491f4c078a5c0b9c8f2058b39133b8dbc265b5",
+  "accepted_at": 1796075374816,
+  "earliest_fill": 1796075374817
+}
