@@ -25,9 +25,9 @@ def inputs(ledger, state, arm, snapshot):
         similar(ledger.records(), snapshot["available"], vector) if arm == "B" else [])
 
 
-def freeze(ledger, state, snapshot, decisions, frozen_at):
+def freeze(ledger, state, snapshot, decisions, frozen_at, *, manual=None):
     observed = snapshot["available"]
-    if not state["cursor"] <= observed <= frozen_at or set(decisions) != {"A", "B"}:
+    if not state["cursor"] <= observed <= frozen_at or set(decisions) != ({"A", "B"} if manual is None else {manual["arm"]}):
         raise ValueError("invalid paired cutoff")
     for market in snapshot["markets"].values():
         for row in [market["quote"], *(r for rows in market["candles"].values() for r in rows)]:
@@ -35,6 +35,8 @@ def freeze(ledger, state, snapshot, decisions, frozen_at):
                 raise ValueError("observation lookahead")
     case = dict(observed=observed, frozen_at=frozen_at, snapshot=snapshot,
                 features=features(snapshot), decisions=decisions, arms={}, marks={})
+    if manual is not None:
+        case["manual"] = manual
     for arm, decision in decisions.items():
         check(decision)
         case["arms"][arm] = dict(pending_real=True, real_fills=[], alternatives={
@@ -93,7 +95,7 @@ def advance(ledger, state, at, quotes, funding_rows=()):
         exits = auto_exit(book, quotes, at, funding_rows)
         for row in exits:
             for case in state["cases"].values():
-                info = case["arms"][arm]
+                info = case["arms"].get(arm, {})
                 if row["symbol"] == info.get("opened_symbol") and not info.get("real_closed"):
                     info["real_closed"] = True
                     info["real_fills"].append(row)
@@ -103,7 +105,7 @@ def advance(ledger, state, at, quotes, funding_rows=()):
             for h in HORIZONS:
                 target = case["observed"] + h * 60_000
                 key = f"{symbol}/{h}"
-                if key not in case["marks"] and target <= quote["event"] <= target+5000:
+                if key not in case["marks"] and max(target, frozen + 1) <= quote["event"] <= target+5000:
                     if quote["event"] <= quote["received"] <= at and 0 < quote["bid"] <= quote["ask"]:
                         old = case["snapshot"]["markets"][symbol]["quote"]
                         case["marks"][key] = (quote["bid"]+quote["ask"])/(old["bid"]+old["ask"])-1
@@ -134,7 +136,7 @@ def advance(ledger, state, at, quotes, funding_rows=()):
                             info["real_fills"].append(row)
                             if action == "CLOSE":
                                 for origin in state["cases"].values():
-                                    details = origin["arms"][arm]
+                                    details = origin["arms"].get(arm, {})
                                     if details.get("opened_symbol") == symbol and not details.get("real_closed"):
                                         details["real_closed"] = True
                 else:

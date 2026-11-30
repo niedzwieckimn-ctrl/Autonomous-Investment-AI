@@ -1,0 +1,119 @@
+"""Manual Codex MODEL bridge. The operator attests model provenance."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import time
+
+from intelligence import PROMPT, check, study
+from ledger import Ledger, canonical
+from market import SYMBOLS, get, now, observe
+from replay import advance, freeze, inputs, mature, restore
+
+MAX_AGE = 240_000
+
+
+def export(ledger, arm):
+    state = restore(ledger)
+    if state["cases"] or any(book["positions"] for book in state["books"].values()):
+        raise ValueError("finish collecting the active pilot before exporting a new observation")
+    snapshot = observe()
+    portfolio, memory = inputs(ledger, state, arm, snapshot)
+    return dict(arm=arm, snapshot=snapshot, portfolio=portfolio, mature_experiences=memory,
+                instructions=PROMPT + " Each forecast also needs confirmation (text).")
+
+
+def submit(ledger, response):
+    records = list(ledger.records())
+    request, digest = next((p, d) for _, k, p, d in reversed(records) if k == "bridge_request")
+    if response["request_sha256"] != digest or any(
+        p.get("bridge_request") == digest or
+        any(c.get("manual", {}).get("bridge_request") == digest for c in p.get("cases", {}).values())
+        for _, _, p, _ in records
+    ):
+        raise ValueError("request mismatch or response already consumed")
+    at = now()
+    snapshot = request["snapshot"]
+    if not snapshot["available"] <= response["analysis_start"] <= response["analysis_end"] <= at:
+        raise ValueError("analysis chronology")
+    if at > snapshot["available"] + MAX_AGE:
+        raise ValueError("snapshot expired")
+    decision = response["decision"]
+    check(decision)
+    if not all(isinstance(f.get("confirmation"), str) and f["confirmation"].strip()
+               for f in decision["forecasts"].values()):
+        raise ValueError("missing confirmation level")
+    studies = [p["result"] for _, kind, p, _ in records
+               if kind == "bridge_study" and p["request"] == digest]
+    if not response["model"] or not studies or response["studies"] != studies:
+        raise ValueError("model attribution and logged investigations required")
+    metadata = dict(arm=request["arm"], bridge_request=digest, response=response,
+                    decision_sha256=hashlib.sha256(canonical(decision).encode()).hexdigest(),
+                    accepted_at=at, earliest_fill=at+1)
+    freeze(ledger, restore(ledger), snapshot, {request["arm"]: decision}, at, manual=metadata)
+    return {k: v for k,v in metadata.items() if k != "response"}
+
+
+def frame(ledger, state):
+    quotes = {}
+    for symbol in SYMBOLS:
+        row, received = get("/fapi/v1/ticker/bookTicker", symbol=symbol)
+        quotes[symbol] = dict(event=row["time"], received=received, bid=float(row["bidPrice"]),
+            ask=float(row["askPrice"]), bid_qty=float(row["bidQty"]), ask_qty=float(row["askQty"]))
+    rows = []
+    at = now()
+    if state["cursor"]:
+        for symbol in SYMBOLS:
+            funding, _ = get("/fapi/v1/fundingRate", symbol=symbol,
+                             startTime=state["cursor"]+1, endTime=at, limit=1000)
+            if len(funding) >= 1000:
+                raise ValueError("funding window needs pagination")
+            rows.extend(dict(symbol=symbol, event=r["fundingTime"], rate=float(r["fundingRate"]),
+                             mark=float(r["markPrice"])) for r in funding)
+    rows.sort(key=lambda r: r["event"])
+    ledger.add(at, "bridge_quotes", quotes)
+    if rows:
+        ledger.add(at, "bridge_funding", rows)
+    return mature(ledger, advance(ledger, state, at, quotes, rows), at)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=["export", "study", "submit", "collect"])
+    parser.add_argument("--db", required=True)
+    parser.add_argument("--file")
+    parser.add_argument("--arm", choices=["A","B"], default="A")
+    parser.add_argument("--question", default="Compare the closed one-minute bars.")
+    parser.add_argument("--bars", type=int, default=15)
+    parser.add_argument("--seconds", type=int, default=75)
+    args = parser.parse_args()
+    ledger = Ledger(args.db)
+    if args.command == "export":
+        request = export(ledger, args.arm)
+        digest = ledger.add(now(), "bridge_request", request)
+        Path(args.file).write_text(canonical({**request, "request_sha256": digest}) + "\n")
+        print(digest)
+    elif args.command == "study":
+        data = json.loads(Path(args.file).read_text())
+        digest = data.pop("request_sha256")
+        if not any(k == "bridge_request" and d == digest and p == data
+                   for _, k, p, d in ledger.records()):
+            raise ValueError("study context differs from frozen observation")
+        result = study(data["snapshot"], args.question, args.bars)
+        ledger.add(now(), "bridge_study", dict(request=digest, result=result))
+        print(canonical(result))
+    elif args.command == "submit":
+        print(canonical(submit(ledger, json.loads(Path(args.file).read_text()))))
+    else:
+        state = restore(ledger)
+        end = time.monotonic() + args.seconds
+        while state["cases"] and time.monotonic() < end:
+            started = time.monotonic()
+            state = frame(ledger, state)
+            time.sleep(max(0., 1.5-(time.monotonic()-started)))
+        print(canonical({"books": state["books"], "cases": {
+            k: {"marks": c["marks"], "arms": c["arms"]} for k,c in state["cases"].items()}}))
+
+
+if __name__ == "__main__":
+    main()

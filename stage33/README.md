@@ -47,3 +47,33 @@ There is no continuously running WebSocket collector, promoted strategy or live
 routing. Costs are protocol assumptions, not measured exchange fees or actual
 fill quality. Production historical ingestion, cost stress replay and statistical
 inference remain to be verified before an economic campaign.
+
+## Stage 33A manual-model-bridge
+
+In a fresh database, make a sealed context and run snapshot-only studies:
+
+```sh
+python bridge.py export --db pilot.sqlite --file context.json --arm A
+python bridge.py study --db pilot.sqlite --file context.json --bars 5 --question "Is the latest move confirmed by aggressive volume?"
+```
+
+Give only the exported context and verified study outputs to the model. Ask it
+which studies to run and use the exact outputs in its response. The submission
+JSON contains `request_sha256`, `model`, `analysis_start`, `analysis_end`,
+`studies` and `decision`. Use epoch milliseconds and the decision format in the
+exported prompt. The model provenance is operator-attested. The SQLite chain
+attests what was accepted and its order, independent of model attribution.
+
+```sh
+python bridge.py submit --db pilot.sqlite --file response.json
+python bridge.py collect --db pilot.sqlite --seconds 3700
+python run.py verify --db pilot.sqlite
+python evaluation.py pilot.sqlite
+```
+
+The snapshot expires for submission after four minutes. The first permitted
+execution is strictly after acceptance, subject to the plan's shorter entry
+window. A forecast whose observation window ends before acceptance is missing.
+Collect without overlapping writers. Collection can be restarted from the
+last checkpoint; a gap leaves missed quote windows missing. Single-arm bridge
+pilots do not establish A/B isolation or a memory advantage.

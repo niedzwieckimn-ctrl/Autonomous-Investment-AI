@@ -54,6 +54,8 @@ def similar(records, before, vector, limit=8):
         if kind != "checkpoint" or at >= before:
             continue
         for case in payload.get("matured", []):
+            if "B" not in case["arms"]:
+                continue
             distance = sum(((a-b)/scale)**2 for a, b, scale in
                            zip(vector, case["features"], (.003, .25, .003, .25, .003), strict=True))
             evidence = {k: case[k] for k in ("observed", "features", "marks")}

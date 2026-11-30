@@ -19,7 +19,8 @@ def summarize(ledger):
     for arm, book in state["books"].items():
         price, economics = [], []
         missing, missed, waits = 0, 0, 0
-        for case in cases:
+        arm_cases = [case for case in cases if arm in case["arms"]]
+        for case in arm_cases:
             decision = case["decisions"][arm]
             info = case["arms"][arm]
             for key, ret in case["marks"].items():
@@ -38,7 +39,7 @@ def summarize(ledger):
         fills = [f for f in book["fills"] if "net" in f]
         net = book["cash"] - 1000
         flat = [float(y == "flat") for _, _, y in price]
-        result[arm] = dict(matured=len(cases), pending_cases=len(state["cases"]), waits=waits,
+        result[arm] = dict(matured=len(arm_cases), pending_cases=sum(arm in c["arms"] for c in state["cases"].values()), waits=waits,
             missed_waits=missed, unfilled_alternatives=missing, cash_change=net,
             open_positions=len(book["positions"]), exit_fills=len(fills),
             direction_labels=len(price), economic_labels=len(economics),
