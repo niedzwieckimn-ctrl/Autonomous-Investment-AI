@@ -1,0 +1,266 @@
+{
+  "decision_sha256": "08da415fb12818d4f1ba9ff3120fd8c74a450797082314fc8356ea8990009b07",
+  "checkpoint_sha256": "c233f8228635a4108308e9d7ee7c0ffc548d664a0721dc7249d424d753310d3d",
+  "original_cursor": 1796070676306,
+  "forecast_metrics": {
+    "all": {
+      "n": 8,
+      "hit": 0.625,
+      "absolute_error": 0.0017454472234973491,
+      "coverage": 1,
+      "brier": 0.509575,
+      "flat_hit": 0.125,
+      "continuation_hit": 0.125
+    },
+    "BTCUSDT": {
+      "n": 4,
+      "hit": 0.75,
+      "absolute_error": 0.0015350838157959124,
+      "coverage": 1,
+      "brier": 0.51575,
+      "flat_hit": 0,
+      "continuation_hit": 0
+    },
+    "1": {
+      "n": 2,
+      "hit": 0,
+      "absolute_error": 0.0005119574180207558,
+      "coverage": 1,
+      "brier": 0.725,
+      "flat_hit": 0.5,
+      "continuation_hit": 0.5
+    },
+    "15": {
+      "n": 2,
+      "hit": 1,
+      "absolute_error": 0.0024841816953108616,
+      "coverage": 1,
+      "brier": 0.4015,
+      "flat_hit": 0,
+      "continuation_hit": 0
+    },
+    "5": {
+      "n": 2,
+      "hit": 0.5,
+      "absolute_error": 0.000833856923044139,
+      "coverage": 1,
+      "brier": 0.5723,
+      "flat_hit": 0,
+      "continuation_hit": 0
+    },
+    "60": {
+      "n": 2,
+      "hit": 1,
+      "absolute_error": 0.0031517928576136403,
+      "coverage": 1,
+      "brier": 0.33949999999999997,
+      "flat_hit": 0,
+      "continuation_hit": 0
+    },
+    "ETHUSDT": {
+      "n": 4,
+      "hit": 0.5,
+      "absolute_error": 0.001955810631198786,
+      "coverage": 1,
+      "brier": 0.5034000000000001,
+      "flat_hit": 0.25,
+      "continuation_hit": 0.25
+    }
+  },
+  "forecasts": {
+    "BTCUSDT/1": {
+      "actual": -0.0005634097973185037,
+      "expected": 8e-05,
+      "actual_label": "down",
+      "predicted": "flat",
+      "hit": false,
+      "absolute_error": 0.0006434097973185037,
+      "coverage": true,
+      "brier": 0.8077999999999999,
+      "flat_hit": false,
+      "continuation_hit": false
+    },
+    "BTCUSDT/15": {
+      "actual": -0.0024305636073342907,
+      "expected": -0.00085,
+      "actual_label": "down",
+      "predicted": "down",
+      "hit": true,
+      "absolute_error": 0.0015805636073342906,
+      "coverage": true,
+      "brier": 0.40880000000000005,
+      "flat_hit": false,
+      "continuation_hit": false
+    },
+    "BTCUSDT/5": {
+      "actual": -0.0010443693803953158,
+      "expected": -0.00035,
+      "actual_label": "down",
+      "predicted": "down",
+      "hit": true,
+      "absolute_error": 0.0006943693803953157,
+      "coverage": true,
+      "brier": 0.5048000000000001,
+      "flat_hit": false,
+      "continuation_hit": false
+    },
+    "BTCUSDT/60": {
+      "actual": -0.004721992478135539,
+      "expected": -0.0015,
+      "actual_label": "down",
+      "predicted": "down",
+      "hit": true,
+      "absolute_error": 0.0032219924781355393,
+      "coverage": true,
+      "brier": 0.34159999999999996,
+      "flat_hit": false,
+      "continuation_hit": false
+    },
+    "ETHUSDT/1": {
+      "actual": -0.00011050503872300776,
+      "expected": 0.00027,
+      "actual_label": "flat",
+      "predicted": "up",
+      "hit": false,
+      "absolute_error": 0.00038050503872300777,
+      "coverage": true,
+      "brier": 0.6422000000000001,
+      "flat_hit": true,
+      "continuation_hit": true
+    },
+    "ETHUSDT/15": {
+      "actual": -0.0041377997832874325,
+      "expected": -0.00075,
+      "actual_label": "down",
+      "predicted": "down",
+      "hit": true,
+      "absolute_error": 0.0033877997832874327,
+      "coverage": true,
+      "brier": 0.3942,
+      "flat_hit": false,
+      "continuation_hit": false
+    },
+    "ETHUSDT/5": {
+      "actual": -0.0008533444656929623,
+      "expected": 0.00012,
+      "actual_label": "down",
+      "predicted": "up",
+      "hit": false,
+      "absolute_error": 0.0009733444656929623,
+      "coverage": true,
+      "brier": 0.6398,
+      "flat_hit": false,
+      "continuation_hit": false
+    },
+    "ETHUSDT/60": {
+      "actual": -0.004481593237091741,
+      "expected": -0.0014,
+      "actual_label": "down",
+      "predicted": "down",
+      "hit": true,
+      "absolute_error": 0.003081593237091741,
+      "coverage": true,
+      "brier": 0.3374,
+      "flat_hit": false,
+      "continuation_hit": false
+    }
+  },
+  "first_quote_evidence": {
+    "BTCUSDT/1": {
+      "quote": {
+        "ask": 58184.2,
+        "ask_qty": 12.123,
+        "bid": 58184.1,
+        "bid_qty": 0.108,
+        "event": 1796067131578,
+        "received": 1796067131847
+      },
+      "ledger_at": 1796067132028,
+      "original_digest": "a62d9d715462058d9da052415fbf1be21c5a57f486685967e46a5ffd3a525aef"
+    },
+    "ETHUSDT/1": {
+      "quote": {
+        "ask": 1628.71,
+        "ask_qty": 114.007,
+        "bid": 1628.7,
+        "bid_qty": 19.755,
+        "event": 1796067131897,
+        "received": 1796067132028
+      },
+      "ledger_at": 1796067132028,
+      "original_digest": "a62d9d715462058d9da052415fbf1be21c5a57f486685967e46a5ffd3a525aef"
+    },
+    "BTCUSDT/5": {
+      "quote": {
+        "ask": 58156.2,
+        "ask_qty": 1.447,
+        "bid": 58156.1,
+        "bid_qty": 5.289,
+        "event": 1796067371764,
+        "received": 1796067371852
+      },
+      "ledger_at": 1796067372126,
+      "original_digest": "dca1b5665b784f285bb00d0854016ebe6c33a4cad7b900c8a29b9adc78ce8d0e"
+    },
+    "ETHUSDT/5": {
+      "quote": {
+        "ask": 1627.5,
+        "ask_qty": 137.59,
+        "bid": 1627.49,
+        "bid_qty": 24.6,
+        "event": 1796067371857,
+        "received": 1796067372126
+      },
+      "ledger_at": 1796067372126,
+      "original_digest": "dca1b5665b784f285bb00d0854016ebe6c33a4cad7b900c8a29b9adc78ce8d0e"
+    },
+    "BTCUSDT/15": {
+      "quote": {
+        "ask": 58075.5,
+        "ask_qty": 7.799,
+        "bid": 58075.4,
+        "bid_qty": 1.8,
+        "event": 1796067971830,
+        "received": 1796067971913
+      },
+      "ledger_at": 1796067972075,
+      "original_digest": "52bf5c72fa0a618137b886056a1368c5c38c0886e11fd39498daa5595b0f10c3"
+    },
+    "ETHUSDT/15": {
+      "quote": {
+        "ask": 1622.15,
+        "ask_qty": 16.703,
+        "bid": 1622.14,
+        "bid_qty": 64.889,
+        "event": 1796067971509,
+        "received": 1796067972075
+      },
+      "ledger_at": 1796067972075,
+      "original_digest": "52bf5c72fa0a618137b886056a1368c5c38c0886e11fd39498daa5595b0f10c3"
+    },
+    "BTCUSDT/60": {
+      "quote": {
+        "ask": 57942.1,
+        "ask_qty": 3.127,
+        "bid": 57942.0,
+        "bid_qty": 10.522,
+        "event": 1796070671342,
+        "received": 1796070671647
+      },
+      "ledger_at": 1796070671809,
+      "original_digest": "29d87f093f3cbc2cde1259256bd7124f38a48343d4248b584ef689e39fec6075"
+    },
+    "ETHUSDT/60": {
+      "quote": {
+        "ask": 1621.59,
+        "ask_qty": 44.68,
+        "bid": 1621.58,
+        "bid_qty": 250.37,
+        "event": 1796070671375,
+        "received": 1796070671809
+      },
+      "ledger_at": 1796070671809,
+      "original_digest": "29d87f093f3cbc2cde1259256bd7124f38a48343d4248b584ef689e39fec6075"
+    }
+  }
+}

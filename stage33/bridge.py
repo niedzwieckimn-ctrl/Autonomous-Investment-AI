@@ -13,7 +13,7 @@ from replay import advance, freeze, inputs, mature, restore
 MAX_AGE = 240_000
 
 
-def export(ledger, arm, feed=None):
+def export(ledger, arm, feed=None, *, learning=False, seed=None):
     state = restore(ledger)
     if feed is None and (state["cases"] or any(book["positions"] for book in state["books"].values())):
         raise ValueError("finish collecting the active pilot before exporting a new observation")
@@ -34,8 +34,24 @@ def export(ledger, arm, feed=None):
         for symbol, quote in quotes.items():
             snapshot["markets"][symbol]["quote"] = quote
     portfolio, memory = inputs(ledger, state, arm, snapshot)
-    return dict(arm=arm, continuous=feed is not None, snapshot=snapshot, portfolio=portfolio, mature_experiences=memory,
-                instructions=PROMPT + " Each forecast also needs confirmation (text).")
+    instructions = PROMPT + " Each forecast also needs confirmation (text)."
+    if learning:
+        if feed is None:
+            raise ValueError("learning requires recorded Futures quotes")
+        if state["cases"]:
+            raise ValueError("previous episode has not matured")
+        from economic_memory import SCALES, history
+        memory = []
+        if arm == "B":
+            for source in (seed, ledger):
+                if source is not None:
+                    memory.extend(history(source, snapshot["available"]))
+        instructions += (" Use at least two competing hypotheses. When memory is available, choose query features "
+                         "with economic_memory.py; discuss sample size, dispersion, differences, economic results, "
+                         "and whether they changed the assessment. Record cited evidence in memory_review.")
+    return dict(arm=arm, continuous=feed is not None, learning=learning, snapshot=snapshot, portfolio=portfolio,
+                mature_experiences=memory, instructions=instructions,
+                memory_fields=list(SCALES) if learning and arm=="B" else [])
 
 
 def submit(ledger, response):
@@ -68,6 +84,14 @@ def submit(ledger, response):
         if any(a["plan"]["notional"] != 100 or a["plan"]["hold_ms"] > 180000
                or a["plan"]["entry_ms"] > 20000 for a in decision["alternatives"].values()):
             raise ValueError("pilot plan bounds")
+    if request.get("learning") and request["mature_experiences"]:
+        queries = [p["result"] for _, kind, p, _ in records
+                   if kind == "memory_search" and p["request"] == digest]
+        allowed = {match["experience"]["id"] for q in queries for match in q["matches"]}
+        reviews = decision.get("memory_review", [])
+        fields = ("similarity", "difference", "economic_outcome", "effect")
+        if not reviews or any(r["id"] not in allowed or not all(r.get(k) for k in fields) for r in reviews):
+            raise ValueError("model must review at least one retrieved experience")
     metadata = dict(continuous=request.get("continuous", False), arm=request["arm"], bridge_request=digest, response=response,
                     decision_sha256=hashlib.sha256(canonical(decision).encode()).hexdigest(),
                     accepted_at=at, earliest_fill=at+1)
@@ -103,6 +127,8 @@ def main():
     parser.add_argument("command", choices=["export", "study", "submit", "collect"])
     parser.add_argument("--db", required=True)
     parser.add_argument("--feed")
+    parser.add_argument("--learning", action="store_true")
+    parser.add_argument("--seed-db")
     parser.add_argument("--file")
     parser.add_argument("--arm", choices=["A","B"], default="A")
     parser.add_argument("--question", default="Compare the closed one-minute bars.")
@@ -115,7 +141,8 @@ def main():
             from contextlib import closing
             from continuous import database
             with closing(database(args.feed)) as feed:
-                request = export(ledger, args.arm, feed)
+                seed = Ledger(args.seed_db) if args.seed_db else None
+                request = export(ledger, args.arm, feed, learning=args.learning, seed=seed)
         else:
             request = export(ledger, args.arm)
         digest = ledger.add(now(), "bridge_request", request)
