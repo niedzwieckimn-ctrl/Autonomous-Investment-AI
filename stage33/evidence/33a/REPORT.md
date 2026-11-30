@@ -53,7 +53,13 @@ więc wybrał WAIT. Szacunki prawdopodobieństw są ocenami modelu.
   0,099914 USDT prowizji. Spread i poślizg były zawarte w cenach wypełnienia.
   Pozostałe trzy plany wygasły bez wypełnienia.
 - BTC po minucie −0,05634% (DOWN wobec prognozowanego FLAT).
-  ETH −0,01105% (FLAT wobec prognozowanego UP). Trafność klasy 0/2.
+  ETH −0,01105% (FLAT wobec prognozowanego UP).
+- Po pięciu minutach BTC −0,10444% (DOWN zgodnie z prognozą), a ETH
+  −0,08533% (DOWN wobec prognozowanego UP). Razem trafność klasy 1/4.
+  Horyzonty 15 i 60 minut pozostają otwarte w opublikowanym zapisie.
+- Prognozowany PnL BTC LONG wynosił −0,16 USDT. Wynik wyniósł
+  −0,271492 USDT, czyli błąd bezwzględny wyniósł 0,111492 USDT. Trzy
+  niewypełnione plany nie mają porównywalnego zrealizowanego PnL.
 
 Zbieranie kwotowań rozpoczęto po przyjęciu odpowiedzi. Pakiet nie zawiera
 ciągłej ścieżki kwotowań z okresu rozumowania. Nie ma podstaw do oceny
