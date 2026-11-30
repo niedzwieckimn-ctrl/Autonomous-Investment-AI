@@ -1,0 +1,903 @@
+{
+  "decisions": [
+    {
+      "observed": 1796071080487,
+      "accepted": 1796071111941,
+      "arm": "B",
+      "action": "WAIT",
+      "forecasts": {
+        "BTCUSDT/1": {
+          "actual": 0.0007838101941732845,
+          "expected": 0.00024,
+          "actual_label": "up",
+          "predicted": "up",
+          "hit": true,
+          "absolute_error": 0.0005438101941732845,
+          "coverage": true,
+          "interval_width": 0.0043,
+          "brier": 0.49140000000000006,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 58223.0,
+            "ask_qty": 2.687,
+            "bid": 58222.9,
+            "bid_qty": 7.019,
+            "event": 1796071140532,
+            "exchange_event": 1796071140532,
+            "received": 1796071140587,
+            "update_id": 12288830071811
+          }
+        },
+        "BTCUSDT/15": {
+          "actual": 0.002365181638558589,
+          "expected": -0.00048,
+          "actual_label": "up",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.002845181638558589,
+          "coverage": true,
+          "interval_width": 0.013900000000000001,
+          "brier": 0.6775999999999999,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 58315.0,
+            "ask_qty": 3.434,
+            "bid": 58314.9,
+            "bid_qty": 2.158,
+            "event": 1796071980496,
+            "exchange_event": 1796071980496,
+            "received": 1796071980598,
+            "update_id": 12288942959214
+          }
+        },
+        "BTCUSDT/5": {
+          "actual": 0.00019423366653836815,
+          "expected": 0.00016,
+          "actual_label": "flat",
+          "predicted": "up",
+          "hit": false,
+          "absolute_error": 3.423366653836814e-05,
+          "coverage": true,
+          "interval_width": 0.009399999999999999,
+          "brier": 0.8672,
+          "flat_hit": true,
+          "continuation_hit": true,
+          "quote": {
+            "ask": 58188.7,
+            "ask_qty": 2.017,
+            "bid": 58188.6,
+            "bid_qty": 2.791,
+            "event": 1796071380502,
+            "exchange_event": 1796071380502,
+            "received": 1796071380557,
+            "update_id": 12288859924279
+          }
+        },
+        "BTCUSDT/60": {
+          "actual": 0.01073785588377607,
+          "expected": -0.00115,
+          "actual_label": "up",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.01188785588377607,
+          "coverage": true,
+          "interval_width": 0.0244,
+          "brier": 0.7345999999999999,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 58802.1,
+            "ask_qty": 2.327,
+            "bid": 58802.0,
+            "bid_qty": 0.852,
+            "event": 1796074680499,
+            "exchange_event": 1796074680499,
+            "received": 1796074680560,
+            "update_id": 12289270184617
+          }
+        },
+        "ETHUSDT/1": {
+          "actual": 0.0012554116550202998,
+          "expected": 0.00010999999999999999,
+          "actual_label": "up",
+          "predicted": "flat",
+          "hit": false,
+          "absolute_error": 0.0011454116550202998,
+          "coverage": true,
+          "interval_width": 0.004,
+          "brier": 0.6518,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1627.01,
+            "ask_qty": 203.507,
+            "bid": 1627.0,
+            "bid_qty": 5.234,
+            "event": 1796071140489,
+            "exchange_event": 1796071140489,
+            "received": 1796071140544,
+            "update_id": 12288830064415
+          }
+        },
+        "ETHUSDT/15": {
+          "actual": 0.0038339287307727066,
+          "expected": -0.00055,
+          "actual_label": "up",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.004383928730772707,
+          "coverage": true,
+          "interval_width": 0.014100000000000001,
+          "brier": 0.665,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1631.2,
+            "ask_qty": 45.121,
+            "bid": 1631.19,
+            "bid_qty": 89.071,
+            "event": 1796071980522,
+            "exchange_event": 1796071980523,
+            "received": 1796071980580,
+            "update_id": 12288942967870
+          }
+        },
+        "ETHUSDT/5": {
+          "actual": 0.0015815725261774105,
+          "expected": -6e-05,
+          "actual_label": "up",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.0016415725261774104,
+          "coverage": true,
+          "interval_width": 0.0091,
+          "brier": 0.6216,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1627.54,
+            "ask_qty": 91.101,
+            "bid": 1627.53,
+            "bid_qty": 93.845,
+            "event": 1796071380489,
+            "exchange_event": 1796071380489,
+            "received": 1796071380544,
+            "update_id": 12288859922568
+          }
+        },
+        "ETHUSDT/60": {
+          "actual": 0.00868941792592448,
+          "expected": -0.00125,
+          "actual_label": "up",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.00993941792592448,
+          "coverage": true,
+          "interval_width": 0.0269,
+          "brier": 0.7181999999999998,
+          "flat_hit": false,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1639.09,
+            "ask_qty": 120.193,
+            "bid": 1639.08,
+            "bid_qty": 17.576,
+            "event": 1796074680509,
+            "exchange_event": 1796074680510,
+            "received": 1796074680571,
+            "update_id": 12289270185677
+          }
+        }
+      },
+      "alternatives": {
+        "BTCUSDT LONG": {
+          "last_rejection": {
+            "at": 1796071131904,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "BTCUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796071131904,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT LONG": {
+          "last_rejection": {
+            "at": 1796071131902,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796071112301,
+            "reason": "quote chronology"
+          },
+          "status": "closed",
+          "fills": [
+            {
+              "action": "OPEN",
+              "fee": 0.05,
+              "price": 1625.454844,
+              "qty": 0.06152124149688159,
+              "quote_event": 1796071111942,
+              "side": "SHORT",
+              "slippage": 0.020004000800152584,
+              "spread": 0.00030760620748412817,
+              "symbol": "ETHUSDT",
+              "time": 1796071112304
+            },
+            {
+              "action": "INVALIDATED",
+              "costs": 0.10006584649238032,
+              "entry_time": 1796071112304,
+              "fee": 0.050065846492380314,
+              "fees_total": 0.10006584649238032,
+              "funding": 0.0,
+              "gross": -0.13169298476063504,
+              "net": -0.23175883125301536,
+              "price": 1627.595454,
+              "qty": 0.06152124149688159,
+              "quote_event": 1796071134516,
+              "slippage": 0.040026334930280905,
+              "spread": 0.02583892142868775,
+              "symbol": "ETHUSDT",
+              "time": 1796071134572
+            }
+          ]
+        }
+      },
+      "real_fills": []
+    },
+    {
+      "observed": 1796075345801,
+      "accepted": 1796075374816,
+      "arm": "B",
+      "action": "WAIT",
+      "forecasts": {
+        "BTCUSDT/1": {
+          "actual": 0.00012740205966665918,
+          "expected": 8e-05,
+          "actual_label": "flat",
+          "predicted": "flat",
+          "hit": true,
+          "absolute_error": 4.740205966665918e-05,
+          "coverage": true,
+          "interval_width": 0.0034000000000000002,
+          "brier": 0.5078000000000001,
+          "flat_hit": true,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 58876.3,
+            "ask_qty": 4.397,
+            "bid": 58876.2,
+            "bid_qty": 1.973,
+            "event": 1796075405838,
+            "exchange_event": 1796075405838,
+            "received": 1796075405894,
+            "update_id": 12289337429492
+          }
+        },
+        "BTCUSDT/15": {
+          "actual": 0.00402930247372324,
+          "expected": 0.00035000000000000005,
+          "actual_label": "up",
+          "predicted": "up",
+          "hit": true,
+          "absolute_error": 0.0036793024737232396,
+          "coverage": true,
+          "interval_width": 0.012400000000000001,
+          "brier": 0.4802,
+          "flat_hit": false,
+          "continuation_hit": true,
+          "quote": {
+            "ask": 59106.0,
+            "ask_qty": 3.176,
+            "bid": 59105.9,
+            "bid_qty": 1.828,
+            "event": 1796076245836,
+            "exchange_event": 1796076245836,
+            "received": 1796076245890,
+            "update_id": 12289427947854
+          }
+        },
+        "BTCUSDT/5": {
+          "actual": 0.0002751884488798595,
+          "expected": 0.00013,
+          "actual_label": "flat",
+          "predicted": "up",
+          "hit": false,
+          "absolute_error": 0.0001451884488798595,
+          "coverage": true,
+          "interval_width": 0.008,
+          "brier": 0.8232,
+          "flat_hit": true,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 58885.0,
+            "ask_qty": 7.613,
+            "bid": 58884.9,
+            "bid_qty": 0.815,
+            "event": 1796075645806,
+            "exchange_event": 1796075645806,
+            "received": 1796075645863,
+            "update_id": 12289360344117
+          }
+        },
+        "BTCUSDT/60": {
+          "actual": 0.0017632445057862434,
+          "expected": -0.00031,
+          "actual_label": "up",
+          "predicted": "down",
+          "hit": false,
+          "absolute_error": 0.0020732445057862433,
+          "coverage": true,
+          "interval_width": 0.0238,
+          "brier": 0.5946,
+          "flat_hit": false,
+          "continuation_hit": true,
+          "quote": {
+            "ask": 58972.6,
+            "ask_qty": 0.967,
+            "bid": 58972.5,
+            "bid_qty": 1.929,
+            "event": 1796078945878,
+            "exchange_event": 1796078945879,
+            "received": 1796078946132,
+            "update_id": 12289719848167
+          }
+        },
+        "ETHUSDT/1": {
+          "actual": 0.00020082704227397663,
+          "expected": 0.00021999999999999998,
+          "actual_label": "flat",
+          "predicted": "up",
+          "hit": false,
+          "absolute_error": 1.917295772602335e-05,
+          "coverage": true,
+          "interval_width": 0.0040999999999999995,
+          "brier": 0.6695999999999999,
+          "flat_hit": true,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1643.54,
+            "ask_qty": 79.051,
+            "bid": 1643.53,
+            "bid_qty": 108.334,
+            "event": 1796075405840,
+            "exchange_event": 1796075405840,
+            "received": 1796075405896,
+            "update_id": 12289337429929
+          }
+        },
+        "ETHUSDT/15": {
+          "actual": 0.003298432027653231,
+          "expected": 0.00053,
+          "actual_label": "up",
+          "predicted": "up",
+          "hit": true,
+          "absolute_error": 0.0027684320276532308,
+          "coverage": true,
+          "interval_width": 0.013600000000000001,
+          "brier": 0.44720000000000004,
+          "flat_hit": false,
+          "continuation_hit": true,
+          "quote": {
+            "ask": 1648.63,
+            "ask_qty": 115.921,
+            "bid": 1648.62,
+            "bid_qty": 40.31,
+            "event": 1796076245802,
+            "exchange_event": 1796076245803,
+            "received": 1796076245858,
+            "update_id": 12289427945032
+          }
+        },
+        "ETHUSDT/5": {
+          "actual": 0.00015822736664028447,
+          "expected": 0.00035999999999999997,
+          "actual_label": "flat",
+          "predicted": "up",
+          "hit": false,
+          "absolute_error": 0.0002017726333597155,
+          "coverage": true,
+          "interval_width": 0.0088,
+          "brier": 0.9198000000000001,
+          "flat_hit": true,
+          "continuation_hit": false,
+          "quote": {
+            "ask": 1643.47,
+            "ask_qty": 152.581,
+            "bid": 1643.46,
+            "bid_qty": 59.861,
+            "event": 1796075645816,
+            "exchange_event": 1796075645816,
+            "received": 1796075645874,
+            "update_id": 12289360345004
+          }
+        },
+        "ETHUSDT/60": {
+          "actual": 0.006043068272066021,
+          "expected": 8e-05,
+          "actual_label": "up",
+          "predicted": "up",
+          "hit": true,
+          "absolute_error": 0.005963068272066021,
+          "coverage": true,
+          "interval_width": 0.025500000000000002,
+          "brier": 0.5334000000000001,
+          "flat_hit": false,
+          "continuation_hit": true,
+          "quote": {
+            "ask": 1653.14,
+            "ask_qty": 0.151,
+            "bid": 1653.13,
+            "bid_qty": 384.968,
+            "event": 1796078945802,
+            "exchange_event": 1796078945802,
+            "received": 1796078946071,
+            "update_id": 12289719841153
+          }
+        }
+      },
+      "alternatives": {
+        "BTCUSDT LONG": {
+          "last_rejection": {
+            "at": 1796075394801,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "BTCUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796075394801,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT LONG": {
+          "last_rejection": {
+            "at": 1796075394711,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        },
+        "ETHUSDT SHORT": {
+          "last_rejection": {
+            "at": 1796075394711,
+            "reason": "entry condition"
+          },
+          "reason": "entry expired",
+          "status": "unfilled",
+          "fills": []
+        }
+      },
+      "real_fills": []
+    }
+  ],
+  "prediction_metrics": {
+    "all": {
+      "n": 16,
+      "hit": 0.3125,
+      "absolute_error": 0.0029574372249876377,
+      "coverage": 1,
+      "interval_width": 0.012856250000000001,
+      "brier": 0.6502,
+      "flat_hit": 0.3125,
+      "continuation_hit": 0.3125
+    },
+    "BTCUSDT": {
+      "n": 8,
+      "hit": 0.375,
+      "absolute_error": 0.002657027358887789,
+      "coverage": 1,
+      "interval_width": 0.012450000000000001,
+      "brier": 0.647075,
+      "flat_hit": 0.375,
+      "continuation_hit": 0.375
+    },
+    "1": {
+      "n": 4,
+      "hit": 0.5,
+      "absolute_error": 0.0004389492166465667,
+      "coverage": 1,
+      "interval_width": 0.00395,
+      "brier": 0.58015,
+      "flat_hit": 0.5,
+      "continuation_hit": 0
+    },
+    "15": {
+      "n": 4,
+      "hit": 0.5,
+      "absolute_error": 0.0034192112176769417,
+      "coverage": 1,
+      "interval_width": 0.013500000000000002,
+      "brier": 0.5675,
+      "flat_hit": 0,
+      "continuation_hit": 0.5
+    },
+    "5": {
+      "n": 4,
+      "hit": 0,
+      "absolute_error": 0.0005056918187388384,
+      "coverage": 1,
+      "interval_width": 0.008825,
+      "brier": 0.8079500000000001,
+      "flat_hit": 0.75,
+      "continuation_hit": 0.25
+    },
+    "60": {
+      "n": 4,
+      "hit": 0.25,
+      "absolute_error": 0.007465896646888204,
+      "coverage": 1,
+      "interval_width": 0.025150000000000002,
+      "brier": 0.6452,
+      "flat_hit": 0,
+      "continuation_hit": 0.5
+    },
+    "ETHUSDT": {
+      "n": 8,
+      "hit": 0.25,
+      "absolute_error": 0.003257847091087486,
+      "coverage": 1,
+      "interval_width": 0.0132625,
+      "brier": 0.653325,
+      "flat_hit": 0.25,
+      "continuation_hit": 0.25
+    }
+  },
+  "books": {
+    "A": {
+      "cash": 1000,
+      "fills": [],
+      "positions": {}
+    },
+    "B": {
+      "cash": 1000,
+      "fills": [],
+      "positions": {}
+    }
+  },
+  "alternative_metrics": {
+    "n": 1,
+    "positive": 0,
+    "net_mae": 0.16175883125301535,
+    "profit_brier": 0.17639999999999997
+  },
+  "trading": {
+    "A": {
+      "long": 0,
+      "short": 0,
+      "entries": 0,
+      "exits": 0,
+      "gross_after_spread_slippage": 0,
+      "gross_from_mid": 0,
+      "fees": 0,
+      "spread": 0,
+      "slippage": 0,
+      "funding": 0,
+      "net_vs_cash": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "realized_drawdown": 0.0,
+      "double_costs": 0,
+      "without_best": 0,
+      "open_positions": 0
+    },
+    "B": {
+      "long": 0,
+      "short": 0,
+      "entries": 0,
+      "exits": 0,
+      "gross_after_spread_slippage": 0,
+      "gross_from_mid": 0,
+      "fees": 0,
+      "spread": 0,
+      "slippage": 0,
+      "funding": 0,
+      "net_vs_cash": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "realized_drawdown": 0.0,
+      "double_costs": 0,
+      "without_best": 0,
+      "open_positions": 0
+    }
+  },
+  "episode2_gaps": [
+    {
+      "detected": 1796076022179,
+      "bounds": [
+        1796076021176,
+        1796076023761
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796076137505,
+      "bounds": [
+        1796076136513,
+        1796076139038
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796076241844,
+      "bounds": [
+        1796076240843,
+        1796076243347
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796076604533,
+      "bounds": [
+        1796076603281,
+        1796076606617
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796076610263,
+      "bounds": [
+        1796076609263,
+        1796076611857
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796076862345,
+      "bounds": [
+        1796076861343,
+        1796076863937
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796076917043,
+      "bounds": [
+        1796076916042,
+        1796076918547
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796076929396,
+      "bounds": [
+        1796076928396,
+        1796076931066
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796076942840,
+      "bounds": [
+        1796076941839,
+        1796076944464
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796076977300,
+      "bounds": [
+        1796076976301,
+        1796076978942
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796077020916,
+      "bounds": [
+        1796077019917,
+        1796077022489
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796077037844,
+      "bounds": [
+        1796077036822,
+        1796077039531
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796077045864,
+      "bounds": [
+        1796077044863,
+        1796077047802
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796077050712,
+      "bounds": [
+        1796077049710,
+        1796077052293
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796077067817,
+      "bounds": [
+        1796077066814,
+        1796077069522
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796077088588,
+      "bounds": [
+        1796077087585,
+        1796077090126
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796077114724,
+      "bounds": [
+        1796077113723,
+        1796077116219
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796077366785,
+      "bounds": [
+        1796077365783,
+        1796077368357
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796077450296,
+      "bounds": [
+        1796077449293,
+        1796077451882
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796077524069,
+      "bounds": [
+        1796077523067,
+        1796077525615
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796078561802,
+      "bounds": [
+        1796078560799,
+        1796078563414
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    }
+  ],
+  "episode2_latest_feed": 1796079076505,
+  "journal_tip": "2e3f5d9557f05e08d84ac11f816437ce680d7dc8dcf90a847f2f74fd83489a74",
+  "episode2_matured": true
+}
