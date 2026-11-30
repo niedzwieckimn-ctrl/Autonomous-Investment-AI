@@ -4,7 +4,7 @@ from copy import deepcopy
 from intelligence import ACTIONS, HORIZONS, check
 from ledger import similar
 from market import SYMBOLS, features
-from paper import close, exit_reason, funding, open_position, portfolio
+from paper import FEE, SLIPPAGE, close, exit_reason, fill, funding, open_position, portfolio
 
 
 def initial():
@@ -52,18 +52,40 @@ def freeze(ledger, state, snapshot, decisions, frozen_at, *, manual=None):
     return state
 
 
-def try_entry(book, plan, quotes, at, frozen):
+def try_entry(book, plan, quotes, at, frozen, *, guard=None, status_log=None):
     if at > frozen + plan["entry_ms"]:
+        if status_log is not None:
+            status_log["reason"] = "entry expired"
         return "unfilled"
     symbol = plan["symbol"]
-    if symbol in quotes:
-        try:
-            open_position(book, plan, quotes[symbol], at, frozen)
-        except ValueError:
-            pass
-        else:
-            return "open"
-    return "pending"
+    if symbol not in quotes:
+        return "pending"
+    quote = quotes[symbol]
+    try:
+        if guard is not None:
+            buy = plan["side"] == "LONG"
+            side = "ask" if buy else "bid"
+            size = plan["notional"] / quote[side] if quote[side] > 0 else 0
+            price = fill(quote, at, buy, size, earliest=frozen+1)
+            mid = (quote["bid"]+quote["ask"])/2
+            old = (guard["bid"]+guard["ask"])/2
+            if abs(mid/old - 1) > .002:
+                status_log["reason"] = "mid drift exceeded 20 bps"
+                return "unfilled"
+            if buy and price <= plan["invalidate"] or not buy and price >= plan["invalidate"]:
+                status_log["reason"] = "invalidation crossed"
+                return "unfilled"
+            target_exit = plan["target"] * (1-SLIPPAGE if buy else 1+SLIPPAGE)
+            potential = (target_exit-price)*(1 if buy else -1) - FEE*(price+target_exit)
+            if potential <= 0:
+                status_log["reason"] = "target cannot cover friction"
+                return "unfilled"
+        open_position(book, plan, quote, at, frozen)
+    except ValueError as error:
+        if status_log is not None:
+            status_log["last_rejection"] = dict(at=at, reason=str(error))
+        return "pending"
+    return "open"
 
 
 def auto_exit(book, quotes, at, funding_rows):
@@ -82,13 +104,14 @@ def auto_exit(book, quotes, at, funding_rows):
     return results
 
 
-def advance(ledger, state, at, quotes, funding_rows=()):
+def advance(ledger, state, at, quotes, funding_rows=(), *, journal_at=None):
     if at <= state["cursor"]:
         raise ValueError("repeated or unordered frame")
     for row in funding_rows:
         if not state["cursor"] < row["event"] <= at:
             raise ValueError("unordered funding")
-    state = deepcopy(state)
+    if ledger is not None:
+        state = deepcopy(state)
     state["cursor"] = at
     # Funding and automatic exits belong to the book even if a different case is active.
     for arm, book in state["books"].items():
@@ -117,7 +140,8 @@ def advance(ledger, state, at, quotes, funding_rows=()):
             if info["pending_real"]:
                 if action in ACTIONS:
                     plan = decision["alternatives"][action]["plan"]
-                    result = try_entry(book, plan, quotes, at, frozen)
+                    guard = case["snapshot"]["markets"][plan["symbol"]]["quote"] if case.get("manual", {}).get("continuous") else None
+                    result = try_entry(book, plan, quotes, at, frozen, guard=guard, status_log=info)
                     info["pending_real"] = result == "pending"
                     if result == "open":
                         info["opened_symbol"] = plan["symbol"]
@@ -146,13 +170,16 @@ def advance(ledger, state, at, quotes, funding_rows=()):
                     if auto_exit(item["book"], quotes, at, funding_rows):
                         item["status"] = "closed"
                 if item["status"] == "pending":
-                    item["status"] = try_entry(item["book"], decision["alternatives"][key]["plan"],
-                                               quotes, at, frozen)
-    ledger.add(at, "checkpoint", state)
+                    plan = decision["alternatives"][key]["plan"]
+                    guard = case["snapshot"]["markets"][plan["symbol"]]["quote"] if case.get("manual", {}).get("continuous") else None
+                    item["status"] = try_entry(item["book"], plan, quotes, at, frozen,
+                                               guard=guard, status_log=item)
+    if ledger is not None:
+        ledger.add(at if journal_at is None else journal_at, "checkpoint", state)
     return state
 
 
-def mature(ledger, state, at):
+def mature(ledger, state, at, *, journal_at=None):
     if at < state["cursor"]:
         raise ValueError("settlement before cursor")
     # Keep case and experience copies in the same journal transaction via one checkpoint.
@@ -168,5 +195,5 @@ def mature(ledger, state, at):
         del state["cases"][key]
         ready.append(case)
     state["cursor"] = at
-    ledger.add(at, "checkpoint", {**state, "matured": ready})
+    ledger.add(at if journal_at is None else journal_at, "checkpoint", {**state, "matured": ready})
     return state

@@ -59,7 +59,12 @@ def similar(records, before, vector, limit=8):
             distance = sum(((a-b)/scale)**2 for a, b, scale in
                            zip(vector, case["features"], (.003, .25, .003, .25, .003), strict=True))
             evidence = {k: case[k] for k in ("observed", "features", "marks")}
-            evidence.update(decision=case["decisions"]["B"], outcomes=case["arms"]["B"])
+            decision = case["decisions"]["B"]
+            evidence.update(decision=decision, outcomes=case["arms"]["B"],
+                            studies=case.get("manual", {}).get("response", {}).get("studies", []),
+                            forecast_errors={key: actual-decision["forecasts"][key]["expected"]
+                                             for key, actual in case["marks"].items()},
+                            limitation="Nearest prior case is descriptive, not evidence of recurrence.")
             matches.append((distance, at, evidence))
     matches.sort(key=lambda row: (row[0], -row[1]))
     return [{"distance": row[0], "settled_at": row[1], "experience": row[2]} for row in matches[:limit]]

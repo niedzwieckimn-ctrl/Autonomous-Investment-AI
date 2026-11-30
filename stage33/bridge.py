@@ -13,13 +13,25 @@ from replay import advance, freeze, inputs, mature, restore
 MAX_AGE = 240_000
 
 
-def export(ledger, arm):
+def export(ledger, arm, feed=None):
     state = restore(ledger)
-    if state["cases"] or any(book["positions"] for book in state["books"].values()):
+    if feed is None and (state["cases"] or any(book["positions"] for book in state["books"].values())):
         raise ValueError("finish collecting the active pilot before exporting a new observation")
     snapshot = observe()
+    if feed is not None:
+        from continuous import before, pump
+        quotes, flow = before(feed, snapshot["available"]-500)
+        if set(quotes) != set(SYMBOLS) or any(
+            not q["event"] <= q["received"] <= snapshot["available"] or snapshot["available"]-q["event"] > 5000
+            for q in quotes.values()
+        ):
+            raise ValueError("missing fresh stream quote")
+        state = pump(ledger, feed, snapshot["available"]-500)
+        snapshot["recent_stream_flow"] = flow
+        for symbol, quote in quotes.items():
+            snapshot["markets"][symbol]["quote"] = quote
     portfolio, memory = inputs(ledger, state, arm, snapshot)
-    return dict(arm=arm, snapshot=snapshot, portfolio=portfolio, mature_experiences=memory,
+    return dict(arm=arm, continuous=feed is not None, snapshot=snapshot, portfolio=portfolio, mature_experiences=memory,
                 instructions=PROMPT + " Each forecast also needs confirmation (text).")
 
 
@@ -47,7 +59,13 @@ def submit(ledger, response):
                if kind == "bridge_study" and p["request"] == digest]
     if not response["model"] or not studies or response["studies"] != studies:
         raise ValueError("model attribution and logged investigations required")
-    metadata = dict(arm=request["arm"], bridge_request=digest, response=response,
+    if request.get("continuous"):
+        if len(decision["hypotheses"]) < 2 or not decision.get("falsification") or not decision.get("observation"):
+            raise ValueError("competing hypotheses, observation and falsification required")
+        if any(a["plan"]["notional"] != 100 or a["plan"]["hold_ms"] > 180000
+               or a["plan"]["entry_ms"] > 20000 for a in decision["alternatives"].values()):
+            raise ValueError("pilot plan bounds")
+    metadata = dict(continuous=request.get("continuous", False), arm=request["arm"], bridge_request=digest, response=response,
                     decision_sha256=hashlib.sha256(canonical(decision).encode()).hexdigest(),
                     accepted_at=at, earliest_fill=at+1)
     freeze(ledger, restore(ledger), snapshot, {request["arm"]: decision}, at, manual=metadata)
@@ -81,6 +99,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["export", "study", "submit", "collect"])
     parser.add_argument("--db", required=True)
+    parser.add_argument("--feed")
     parser.add_argument("--file")
     parser.add_argument("--arm", choices=["A","B"], default="A")
     parser.add_argument("--question", default="Compare the closed one-minute bars.")
@@ -89,7 +108,13 @@ def main():
     args = parser.parse_args()
     ledger = Ledger(args.db)
     if args.command == "export":
-        request = export(ledger, args.arm)
+        if args.feed:
+            from contextlib import closing
+            from continuous import database
+            with closing(database(args.feed)) as feed:
+                request = export(ledger, args.arm, feed)
+        else:
+            request = export(ledger, args.arm)
         digest = ledger.add(now(), "bridge_request", request)
         Path(args.file).write_text(canonical({**request, "request_sha256": digest}) + "\n")
         print(digest)

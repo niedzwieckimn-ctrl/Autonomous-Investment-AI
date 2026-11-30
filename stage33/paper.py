@@ -69,9 +69,15 @@ def open_position(book, plan, quote, time, frozen_at):
         raise ValueError("exposure or collateral")
     fee = plan["notional"] * FEE
     book["cash"] -= fee
+    raw = quote["ask" if buy else "bid"]
+    spread = qty * (quote["ask"] - quote["bid"]) / 2
+    slippage = qty * abs(price - raw)
     book["positions"][symbol] = dict(plan=plan, qty=qty, price=price, time=time,
-                                     funding=0., entry_fee=fee)
-    book["fills"].append(dict(action="OPEN", symbol=symbol, time=time, qty=qty, price=price, fee=fee))
+                                     funding=0., entry_fee=fee, entry_spread=spread,
+                                     entry_slippage=slippage)
+    book["fills"].append(dict(action="OPEN", symbol=symbol, side=plan["side"], time=time,
+                              quote_event=quote["event"], qty=qty, price=price, fee=fee,
+                              spread=spread, slippage=slippage))
 
 
 def funding(book, symbol, rate, mark, event):
@@ -98,13 +104,21 @@ def close(book, symbol, quote, time, fraction=1., reason="CLOSE", earliest=0):
     costs = fee + fraction * (position["entry_fee"] + position["funding"])
     book["cash"] += gross - fee
     row = dict(action=reason, symbol=symbol, time=time, qty=qty, price=price,
-               gross=gross, costs=costs, fee=fee, net=gross-costs)
+               gross=gross, costs=costs, fee=fee, net=gross-costs,
+               funding=fraction * position["funding"],
+               fees_total=fee + fraction * position["entry_fee"], entry_time=position["time"],
+               quote_event=quote["event"])
+    if "entry_spread" in position:
+        row["spread"] = qty * (quote["ask"] - quote["bid"]) / 2 + fraction * position["entry_spread"]
+        raw = quote["bid" if long else "ask"]
+        row["slippage"] = qty * abs(price - raw) + fraction * position["entry_slippage"]
     book["fills"].append(row)
     if fraction == 1:
         del book["positions"][symbol]
     else:
-        for key in ("qty", "entry_fee", "funding"):
-            position[key] *= 1 - fraction
+        for key in ("qty", "entry_fee", "funding", "entry_spread", "entry_slippage"):
+            if key in position:
+                position[key] *= 1 - fraction
     return row
 
 
