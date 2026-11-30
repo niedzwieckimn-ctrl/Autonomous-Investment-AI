@@ -1,0 +1,101 @@
+{
+  "observed": 1796075345801,
+  "frozen": 1796075374816,
+  "fee": 0.0005,
+  "slippage": 0.0002,
+  "plans": {
+    "BTCUSDT LONG": {
+      "limit": 58858,
+      "expiry": 1796075394816,
+      "best_raw": 58867.7,
+      "best_adjusted": 58879.47354,
+      "shortfall": 21.473539999999048,
+      "median_spread": 0.09999999999854481,
+      "counts": {
+        "frames": 1765,
+        "quote chronology": 4,
+        "decision_pending": 1765,
+        "rejection_quote chronology": 4,
+        "rejection_entry condition": 1761
+      },
+      "target_net_if_best_quote_admitted": 0.28992775421817313,
+      "replay_terminal": [
+        "expired"
+      ],
+      "expected_net": -0.055
+    },
+    "BTCUSDT SHORT": {
+      "limit": 58893,
+      "expiry": 1796075394816,
+      "best_raw": 58875.7,
+      "best_adjusted": 58863.92486,
+      "shortfall": 29.07514000000083,
+      "median_spread": 0.09999999999854481,
+      "counts": {
+        "frames": 1765,
+        "quote chronology": 4,
+        "decision_pending": 1765,
+        "rejection_quote chronology": 4,
+        "rejection_entry condition": 1759,
+        "insufficient best-level liquidity": 2,
+        "rejection_insufficient best-level liquidity": 2
+      },
+      "target_net_if_best_quote_admitted": 0.3014678963253875,
+      "replay_terminal": [
+        "expired"
+      ],
+      "expected_net": -0.12
+    },
+    "ETHUSDT LONG": {
+      "limit": 1643.12,
+      "expiry": 1796075394816,
+      "best_raw": 1642.86,
+      "best_adjusted": 1643.1885719999998,
+      "shortfall": 0.06857199999990371,
+      "median_spread": 0.009999999999990905,
+      "counts": {
+        "frames": 1442,
+        "raw_limit_touches": 981,
+        "decision_pending": 1442,
+        "rejection_entry condition": 1442
+      },
+      "target_net_if_best_quote_admitted": 0.2832982638343303,
+      "replay_terminal": [
+        "expired"
+      ],
+      "expected_net": -0.042
+    },
+    "ETHUSDT SHORT": {
+      "limit": 1643.65,
+      "expiry": 1796075394816,
+      "best_raw": 1643.38,
+      "best_adjusted": 1643.0513240000002,
+      "shortfall": 0.5986759999998412,
+      "median_spread": 0.009999999999990905,
+      "counts": {
+        "frames": 1442,
+        "decision_pending": 1442,
+        "rejection_entry condition": 1409,
+        "insufficient best-level liquidity": 33,
+        "rejection_insufficient best-level liquidity": 33
+      },
+      "target_net_if_best_quote_admitted": 0.2394100272792275,
+      "replay_terminal": [
+        "expired"
+      ],
+      "expected_net": -0.13
+    }
+  },
+  "trajectory": {
+    "BTCUSDT": {
+      "1": 0.012740205966665918,
+      "5": 0.02751884488798595,
+      "15": 0.40293024737232397
+    },
+    "ETHUSDT": {
+      "1": 0.020082704227397663,
+      "5": 0.015822736664028447,
+      "15": 0.3298432027653231
+    }
+  }
+}

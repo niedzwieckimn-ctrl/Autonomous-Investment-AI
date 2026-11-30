@@ -617,9 +617,61 @@
         "type": "ConnectionClosedError"
       },
       "overlaps": []
+    },
+    {
+      "detected": 1796076604533,
+      "bounds": [
+        1796076603281,
+        1796076606617
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796076610263,
+      "bounds": [
+        1796076609263,
+        1796076611857
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796076862345,
+      "bounds": [
+        1796076861343,
+        1796076863937
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
+    },
+    {
+      "detected": 1796076917043,
+      "bounds": [
+        1796076916042,
+        1796076918547
+      ],
+      "detail": {
+        "stream": "bookTicker",
+        "error": "no close frame received or sent",
+        "type": "ConnectionClosedError"
+      },
+      "overlaps": []
     }
   ],
-  "episode2_latest_feed": 1796076257157,
+  "episode2_latest_feed": 1796076925426,
   "journal_tip": "298b7a87690e358bfc9b7ed52bc1c8b744ce3c9cf6394baabba727ccfbea73e3",
   "episode2_matured": false
 }
