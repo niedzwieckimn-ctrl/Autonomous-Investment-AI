@@ -37,14 +37,16 @@ def describe(snapshot):
     return data
 
 
-def history(ledger, cutoff, arm_name="B"):
+def history(ledger, cutoff, arm_name="B", *, complete_only=False):
     for available, kind, payload, checkpoint in ledger.records():
         if available >= cutoff:
             break
         if kind != "checkpoint":
             continue
         for case in payload.get("matured", []):
-            if arm_name not in case["arms"]:
+            if arm_name not in case["arms"] or (
+                complete_only and case["marks"].keys() != case["decisions"][arm_name]["forecasts"].keys()
+            ):
                 continue
             decision = case["decisions"][arm_name]
             manual = case.get("manual", {})

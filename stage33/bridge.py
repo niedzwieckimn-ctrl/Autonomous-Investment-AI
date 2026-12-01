@@ -50,6 +50,11 @@ def export(ledger, arm, feed=None, *, learning=False, seed=None, legacy=None):
             recent = list(history(ledger, snapshot["available"]))
             if recent and any(v is None for v in recent[-1]["forecasts"].values()):
                 raise ValueError("previous episode has missing forecast labels")
+            sequence = next((p["id"] for _, kind, p, _ in reversed(list(ledger.records()))
+                             if kind == "sequence_start"), None)
+            if sequence == "33C-PROSPECTIVE-R2":
+                recent = [case for case in recent if all(f is not None for f in case["forecasts"].values())]
+                memory = [case for case in memory if all(f is not None for f in case["forecasts"].values())]
             memory.extend(recent)
             memory = list({case["id"]: case for case in memory}.values())
         instructions += (" Use at least two competing hypotheses. When memory is available, choose query features "
