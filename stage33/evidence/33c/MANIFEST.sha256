@@ -25,4 +25,7 @@ e897e7b9988c45b55dcbffd89839b95b842b6b4eb74674bacdd36a4438cb2ac7  ./episode-02-f
 bfe5c78d8539502a89d2298a583a92d218b2142d13c8aeb5c32d549d97418397  ./episode-02-journal-tip.json
 67e01fd1089bc6c81dc8e8bafa913d91a469494ebe673b055f24a10373e18ae1  ./episode-02-response.json
 9f25be2246795054c90a43b5d1d0f5e12fe608fede075ad0a37a4b45f10fb2c6  ./episode01-gap-audit.json
+d4a3ffd92c42a992979e827d0ddb5e1032cf1d953198dfcfe1a2b3853ed13081  ./prospective-r1/README.md
+408fa6c688ccd71801965ce83caf7b627b033c296c977d1965eedd1257c580c9  ./prospective-r1/accepted1.json
+802a6b535979f5a7177e5c90d3d9fbafdd6bbfb2ba1ca684fe1977ebd7dd5036  ./prospective-r1/response1.json
 f20600b39dea8a42f21cf1f9453eefe8d446475de4296b78bc1fa6d950c194a5  ./verify_episode.py
