@@ -40,53 +40,8 @@ def normalize(row, received):
 
 
 async def capture(path, seconds):
-    from websockets.asyncio.client import connect
-
-    db = database(path)
-    loop = asyncio.get_running_loop()
-    deadline = loop.time() + seconds
-
-    async def writer(queue):
-        while loop.time() < deadline or not queue.empty():
-            await asyncio.sleep(.2)
-            batch = []
-            while not queue.empty():
-                batch.append(queue.get_nowait())
-            if batch:
-                with db:
-                    db.executemany("INSERT INTO events(received,kind,symbol,body) VALUES (?,?,?,?)", batch)
-
-    async def receiver(route, stream, queue):
-        names = "/".join(s.lower() + "@" + stream for s in SYMBOLS)
-        while loop.time() < deadline:
-            try:
-                async with connect(f"{URL}/{route}/stream?streams={names}",
-                                   open_timeout=8, close_timeout=1) as socket:
-                    queue.put_nowait((now(), "connected", None, json.dumps({"stream":stream})))
-                    while loop.time() < deadline:
-                        raw = await asyncio.wait_for(socket.recv(), min(10, max(.01, deadline-loop.time())))
-                        event = normalize(json.loads(raw)["data"], now())
-                        if event:
-                            queue.put_nowait(event)
-            except Exception as error:
-                if loop.time() < deadline:
-                    queue.put_nowait((now(), "gap", None, json.dumps(
-                        {"stream": stream, "error": str(error), "type": type(error).__name__})))
-                    await asyncio.sleep(1)
-
-    queue = asyncio.Queue()
-    try:
-        # Keep the writer alive through receiver shutdown, then flush any final events.
-        task = asyncio.create_task(writer(queue))
-        await asyncio.gather(receiver("public", "bookTicker", queue),
-                             receiver("market", "aggTrade", queue))
-        await task
-        with db:
-            while not queue.empty():
-                db.execute("INSERT INTO events(received,kind,symbol,body) VALUES (?,?,?,?)",
-                           queue.get_nowait())
-    finally:
-        db.close()
+    from r2_capture import capture as capture_bounded
+    await capture_bounded(path, seconds)
 
 
 def before(db, at):
