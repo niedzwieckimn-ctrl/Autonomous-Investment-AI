@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import sqlite3
 import tempfile
+import sys
+import time
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from economic_memory import history
@@ -112,9 +114,12 @@ def create(ledger, feed, archive, branch, episode, previous):
     with tempfile.TemporaryDirectory(dir=archive.parent) as temp:
         directory = Path(temp)
         # Read the journal first so committed replay frames already exist in the feed snapshot.
+        started = time.monotonic()
         snapshot(ledger, directory / "pilot.sqlite")
         snapshot(feed, directory / "feed.sqlite")
+        backed_up = time.monotonic()
         result = inspect(directory)
+        verified = time.monotonic()
         result.update(backup_branch=branch, episode=episode, previous=previous)
         (directory / "checkpoint.json").write_text(json.dumps(result, indent=2) + "\n")
         (directory / "RESUME.md").write_text(
@@ -133,6 +138,10 @@ def create(ledger, feed, archive, branch, episode, previous):
         with ZipFile(archive, "x", ZIP_DEFLATED, compresslevel=3) as target:
             for name in MEMBERS:
                 target.write(directory / name, name)
+        print(json.dumps(dict(type="r2_archive_metrics", utc_ms=time.time_ns()//1_000_000,
+                              sqlite_backup_ms=round((backed_up-started)*1000),
+                              inspect_ms=round((verified-backed_up)*1000),
+                              zip_ms=round((time.monotonic()-verified)*1000))),file=sys.stderr,flush=True)
     return dict(**result, sha256=digest(archive))
 
 
