@@ -20,7 +20,9 @@ SOURCE = Path(__file__).resolve().parent
 
 
 def publish(directory, prefix, episode, previous):
-    identifier = f"{now():013d}"
+    started = time.monotonic()
+    started_utc_ms = now()
+    identifier = f"{started_utc_ms:013d}"
     branch = f"{prefix}-{identifier}"
     archive = directory / f"{identifier}.zip"
     with (directory / "paper.lock").open("a") as lock:
@@ -34,12 +36,19 @@ def publish(directory, prefix, episode, previous):
                     pump(ledger, feed, min(latest - 1, now() - 1000))
         result = create(directory / "pilot.sqlite", directory / "feed.sqlite", archive,
                         branch, episode, previous)
+    packed = time.monotonic()
+    packed_utc_ms = now()
     answer = subprocess.check_output(
         [sys.executable, str(SOURCE / "publish_recovery.py"), str(archive), PRIVATE_REPO, branch],
         text=True)
     remote = json.loads(answer)
     if remote["sha256"] != result["sha256"] or remote["remote_readback"] != "verified":
         raise RuntimeError("private backup does not match local archive")
+    print(json.dumps(dict(type="r2_checkpoint_metrics", start_utc_ms=started_utc_ms,
+                          packed_utc_ms=packed_utc_ms, end_utc_ms=now(),
+                          prepare_ms=round((packed-started)*1000),
+                          publish_readback_ms=round((time.monotonic()-packed)*1000),
+                          archive_bytes=archive.stat().st_size)),file=sys.stderr,flush=True)
     output = dict(**result, commit=remote["commit"], remote_readback=remote["remote_readback"])
     (directory / f"{identifier}.verified.json").write_text(json.dumps(output, indent=2) + "\n")
     print(json.dumps(output), flush=True)
@@ -73,6 +82,8 @@ def run(directory, prefix, episode, previous, period, seconds):
         try:
             while True:
                 time.sleep(period)
+                if collector.poll() not in (None, 0):
+                    raise RuntimeError(f"collector failed with {collector.returncode}; local files retained")
                 try:
                     previous = publish(directory, prefix, episode, previous)
                 except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
